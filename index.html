@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WTVFC Digital Signage v4.70</title>
-<meta name="wtvfc-build-version" content="4.70">
+<title>WTVFC Digital Signage v4.72</title>
+<meta name="wtvfc-build-version" content="4.72">
 <style>
 *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#060912;color:#fff}
 body{font-family:Arial,Helvetica,sans-serif;user-select:none}
@@ -27,7 +27,7 @@ button,input,textarea{font:inherit}
 .screen-reader-status{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* v4.67 — Option 1: real Station 42 winter firehouse background and fully live Welcome scene.
    Every content element remains HTML, not part of the decorative image. */
-.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.70') center center/cover no-repeat}
+.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.72') center center/cover no-repeat}
 .welcome .scene-bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,9,30,.46) 0%,rgba(4,13,35,.13) 15%,rgba(3,13,40,.06) 28%,rgba(1,8,30,.45) 40%,rgba(1,8,30,.22) 58%,rgba(3,10,29,.48) 100%)}
 .welcome .welcome-border{position:absolute;inset:8px;border:5px solid #e5b958;box-shadow:inset 0 0 0 2px #77200b,inset 0 0 24px #080b22,0 0 12px #000b;z-index:2;pointer-events:none}
 .welcome .welcome-company{position:absolute;left:0;top:17px;width:1920px;z-index:4;text-align:center;text-shadow:0 3px 1px #341008,0 7px 12px #000e}
@@ -372,7 +372,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 </head>
 <body>
 <div class="viewport"><div id="frame" class="frame"><div id="stage" class="stage">
-<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.70" type="video/mp4"></video>
+<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.72" type="video/mp4"></video>
 <section class="scene welcome active" data-scene="welcome">
   <div class="scene-bg"></div><div class="welcome-border" aria-hidden="true"></div><div class="content">
     <div class="welcome-company" aria-label="Washington Township Volunteer Fire Company"><span class="company-main">WASHINGTON TOWNSHIP</span><span class="company-sub">VOLUNTEER FIRE COMPANY</span></div>
@@ -421,7 +421,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   </div>
 </section>
 <section class="scene promo" data-scene="promo">
-  <div class="scene-bg"><video id="promoVideo" muted playsinline preload="metadata"><source src="specialjackpot.mp4?site=v4.70" type="video/mp4"></video></div>
+  <div class="scene-bg"><video id="promoVideo" muted playsinline preload="metadata"><source src="specialjackpot.mp4?site=v4.72" type="video/mp4"></video></div>
   <div class="content serif center-stack" style="width:1700px;max-width:94%">
     <h1 class="date motion-slam" id="promoDate">December 7th</h1>
     <h2 class="title motion-rise" id="promoTitle">Additional Jackpot</h2>
@@ -431,13 +431,13 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   </div>
 </section>
 <section class="scene kitchen single-offer" data-scene="kitchen">
-  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.70" type="video/mp4"></video></div>
+  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.72" type="video/mp4"></video></div>
   <div class="content serif">
     <div class="frame-box" aria-hidden="true"></div>
     <div class="headline-wrap"><h1 class="headline" id="kitchenTitle">This Week's Kitchen Special</h1><div class="headline-line"></div></div>
     <div class="menu-layout">
       <div class="offer primary">
-        <div class="food-spot" aria-hidden="true"><img src="chili_cheese_hot_dog_feast.png?site=v4.70" alt=""></div>
+        <div class="food-spot" aria-hidden="true"><img src="chili_cheese_hot_dog_feast.png?site=v4.72" alt=""></div>
         <div class="dish-wrap">
           <h2 class="dish-title" id="kitchenSpecial1Title">Chili Cheese Dog</h2>
           <p class="dish-line" id="kitchenSpecial1Line1">with fries and a fountain drink</p>
@@ -447,7 +447,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
       </div>
       <div class="offer-divider"></div>
       <div class="offer secondary">
-        <div class="food-spot" aria-hidden="true"><img src="chili_cheese_hot_dog_feast.png?site=v4.70" alt=""></div>
+        <div class="food-spot" aria-hidden="true"><img src="chili_cheese_hot_dog_feast.png?site=v4.72" alt=""></div>
         <div class="dish-wrap">
           <h2 class="dish-title" id="kitchenSpecial2Title"></h2>
           <p class="dish-line" id="kitchenSpecial2Line1"></p>
@@ -462,25 +462,25 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 </section>
 
 <section class="scene poster-screen" data-scene="poster1">
-  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.70" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
+  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.72" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster5">
-  <div class="scene-bg"><img src="mistletoe-market-screen.webp?site=v4.70" alt="Mistletoe Market on Saturday, December 12, 2026 at Center on the Hill in Belle Vernon, Pennsylvania"></div>
+  <div class="scene-bg"><img src="mistletoe-market-screen.webp?site=v4.72" alt="Mistletoe Market on Saturday, December 12, 2026 at Center on the Hill in Belle Vernon, Pennsylvania"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster6">
-  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.70" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
+  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.72" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster2">
-  <div class="scene-bg"><img src="santas-helper-bash-screen.png?site=v4.70" alt="Santa's Helper Bash holiday event at Washington Township Volunteer Fire Company, December 13, 2026"></div>
+  <div class="scene-bg"><img src="santas-helper-bash-screen.png?site=v4.72" alt="Santa's Helper Bash holiday event at Washington Township Volunteer Fire Company, December 13, 2026"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster3">
-  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.70" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
+  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.72" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
 </section>
 <section class="scene poster-screen" data-scene="poster4">
-  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.70" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
+  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.72" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
 </section>
 </div></div></div>
-<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.70">v4.70</button>
+<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.71">v4.72</button>
 <div class="controls" id="kioskControls" hidden>
   <button id="prev" type="button">◀ Previous</button>
   <button id="next" type="button">▶ Next</button>
@@ -488,7 +488,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   <button id="settings" type="button">⚙ Settings</button>
 </div>
 <aside id="panel" class="panel">
-  <h2>WTVFC Digital Signage · v4.70</h2>
+  <h2>WTVFC Digital Signage · v4.72</h2>
   <p>Kitchen special screen with one featured food image and editable text fields, including an optional sandwich-only note.</p>
   <h3>Google Sheets — Remote Updates</h3>
   <p>The public, read-only Google Sheets endpoint is preconfigured for every device. Existing manually saved settings still work. The spreadsheet remains editable only by authorized editors.</p>
@@ -497,6 +497,10 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   <select id="contentMode" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="remote">Google Sheets (automatic)</option><option value="local">Local Settings only</option></select>
   <p id="sheetStatus" role="status">Remote connection not configured.</p>
   <div class="row-buttons"><button id="sheetSync" type="button">↻ Update Now</button></div>
+  <h3>Website — Automatic Version Updates</h3>
+  <p>The sign checks the published GitHub Pages site every 30 seconds and installs a newer version at the next slide change. This works separately from the Google Sheets content refresh.</p>
+  <p id="websiteUpdateStatus" role="status">Website updater initializing…</p>
+  <div class="row-buttons"><button id="checkWebsiteUpdate" type="button">↻ Check Website Update Now</button></div>
   <h3>Screen Timing (seconds)</h3>
   <div class="grid2">
     <div><label for="welcomeSeconds">Welcome</label><input id="welcomeSeconds" type="number" min="4" max="120"></div>
@@ -680,7 +684,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
       localStorage.setItem('wtvfc_kitchen_initialized_v466','1');
     }
   } catch(e) {}
-  // v4.70: Add the Lions Club slide while preserving all other saved browser settings.
+  // v4.72: Add the Lions Club slide while preserving all other saved browser settings.
   try {
     if(!localStorage.getItem('wtvfc_lions_screen_initialized_v470')){
       if(typeof data.poster6Seconds==='undefined' || data.poster6Seconds==='') data.poster6Seconds='15';
@@ -903,43 +907,79 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   function saveRemoteConfig(){remoteConfig.endpoint=el('sheetEndpoint').value.trim()||sharedSheetEndpoint;remoteConfig.mode=el('contentMode').value;if(el('sheetEndpoint'))el('sheetEndpoint').value=remoteConfig.endpoint;try{localStorage.setItem(remoteConfigKey,JSON.stringify(remoteConfig));}catch(e){}}
   function getDuration(sceneName){ var key=durationMap[sceneName]; return Math.max(4,Math.min(120,Number(data[key])||8)); }
   function schedule(){ clearTimeout(timer); if(paused||panel.classList.contains('open')||document.hidden) return; timer=setTimeout(function(){show(currentIndex+1);}, getDuration(sceneOrder[currentIndex])*1000); }
-  /* v4.45: Watch the published index.html, not a separate manifest.
-     Future versions need only update their existing HTML version number.
-     The check is cache-busted and does not require Google Sheets or extra tokens. */
-  var runningSiteVersion='4.70';
+  /* v4.72: Check the published GitHub Pages index.html independently of
+     Google Sheets. If a newer version exists, reload on the next slide change;
+     a timeout handles players whose slide rotation has stopped. */
+  var runningSiteVersion='4.72';
   var pendingSiteVersion='';
   var checkingSiteVersion=false;
+  var pendingVersionTimer=null;
+  var lastVersionCheck='';
+  function websiteUpdateStatus(msg){var node=el('websiteUpdateStatus'); if(node)node.textContent=msg;}
+  function parseSiteVersion(raw){
+    return String(raw||'').split('.').map(function(part){return Number(part)||0;});
+  }
+  function isNewerSiteVersion(candidate,current){
+    var a=parseSiteVersion(candidate),b=parseSiteVersion(current);
+    for(var i=0;i<Math.max(a.length,b.length);i++){
+      if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0);
+    }
+    return false;
+  }
+  function findPublishedVersion(source){
+    var match=String(source||'').match(/<meta\s+name=["']wtvfc-build-version["']\s+content=["']([0-9.]+)["']/i)
+      ||String(source||'').match(/<title>WTVFC Digital Signage v([0-9.]+)<\/title>/i);
+    return match?match[1]:'';
+  }
   function checkForSiteUpdate(){
-    if(location.protocol!=='https:'&&location.protocol!=='http:')return;
-    if(checkingSiteVersion||pendingSiteVersion)return;
+    if(location.protocol!=='https:'&&location.protocol!=='http:'){
+      websiteUpdateStatus('Auto-update requires the website to be opened over HTTP or HTTPS.');return;
+    }
+    if(checkingSiteVersion)return;
+    if(pendingSiteVersion){websiteUpdateStatus('v'+pendingSiteVersion+' detected — installing at next slide change.');return;}
     checkingSiteVersion=true;
+    websiteUpdateStatus('Checking published website… (current v'+runningSiteVersion+')');
     var controller=(typeof AbortController==='function')?new AbortController():null;
-    var timeout=controller?setTimeout(function(){controller.abort();},10000):null;
-    fetch(new URL('index.html?wtvfc_check='+Date.now(),location.href).href,{
-      cache:'no-store',redirect:'follow',signal:controller?controller.signal:undefined
+    var timeout=controller?setTimeout(function(){controller.abort();},12000):null;
+    var checkUrl=new URL('index.html',location.href);
+    checkUrl.searchParams.set('wtvfc_check',String(Date.now()));
+    fetch(checkUrl.href,{
+      cache:'no-store',redirect:'follow',credentials:'same-origin',
+      signal:controller?controller.signal:undefined
     }).then(function(reply){if(!reply.ok)throw Error('HTTP '+reply.status);return reply.text();})
       .then(function(page){
-        var found=page.match(/<meta\s+name=["']wtvfc-build-version["']\s+content=["']([0-9.]+)["']/i)
-           ||page.match(/<title>WTVFC Digital Signage v([0-9.]+)<\/title>/i);
-        if(found&&found[1]!==runningSiteVersion){
-          // Only accept numbered newer versions; never roll back from a delayed cache replica.
-          var parse=function(v){return v.split('.').map(function(n){return Number(n)||0;});};
-          var newer=function(a,b){var aa=parse(a),bb=parse(b);for(var i=0;i<Math.max(aa.length,bb.length);i++){if((aa[i]||0)!==(bb[i]||0))return (aa[i]||0)>(bb[i]||0);}return false;};
-          if(newer(found[1],runningSiteVersion))pendingSiteVersion=found[1];
+        var found=findPublishedVersion(page);
+        if(!found)throw new Error('No published version found in index.html');
+        lastVersionCheck=new Date().toLocaleTimeString();
+        if(isNewerSiteVersion(found,runningSiteVersion)){
+          pendingSiteVersion=found;
+          websiteUpdateStatus('New v'+found+' detected — installing at next slide change.');
+          clearTimeout(pendingVersionTimer);
+          pendingVersionTimer=setTimeout(function(){reloadNewSite();},45000);
+        }else{
+          websiteUpdateStatus('Current v'+runningSiteVersion+' • Published v'+found+' • Checked '+lastVersionCheck);
         }
-      }).catch(function(){/* Offline or not yet deployed: continue showing the current sign. */})
-      .finally(function(){checkingSiteVersion=false;if(timeout)clearTimeout(timeout);});
+      }).catch(function(err){
+        websiteUpdateStatus('Website update check failed: '+err.message+' • Retry in 30s');
+      }).finally(function(){checkingSiteVersion=false;if(timeout)clearTimeout(timeout);});
   }
   function reloadNewSite(){
-    if(!pendingSiteVersion||panel.classList.contains('open'))return false;
-    // Reuse the existing current page path; changing query ensures a fresh full document request.
+    if(!pendingSiteVersion)return false;
+    if(panel.classList.contains('open')){
+      websiteUpdateStatus('New v'+pendingSiteVersion+' ready — close Settings to install.');
+      return false;
+    }
+    clearTimeout(pendingVersionTimer);
     var next=new URL(location.href);
     next.searchParams.set('wtvfc_version',pendingSiteVersion);
+    next.searchParams.set('wtvfc_reload',String(Date.now()));
+    websiteUpdateStatus('Installing website v'+pendingSiteVersion+'…');
     location.replace(next.href);
     return true;
   }
-  setInterval(checkForSiteUpdate,60000);
-  setTimeout(checkForSiteUpdate,15000);
+  setInterval(checkForSiteUpdate,30000);
+  setTimeout(checkForSiteUpdate,5000);
+  el('checkWebsiteUpdate').addEventListener('click',function(){checkForSiteUpdate();});
 
   function stopAllVideos(){ Object.keys(videos).forEach(function(k){ videos[k].pause(); }); }
   function activateSceneVideo(sceneName){
@@ -956,7 +996,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
     function go(){try{v.currentTime=0;}catch(e){} var vd=(v.duration&&isFinite(v.duration))?v.duration:dur; v.playbackRate=vd/dur; v.loop=false;var p=v.play();if(p&&p.catch)p.catch(function(){});}
     if(v.readyState>=1&&v.duration)go(); else {v.addEventListener('loadedmetadata',go,{once:true});v.load();}
   }
-  function show(n){ var len=sceneOrder.length; if(n>=len && pendingSiteVersion && reloadNewSite())return; var normalized=((n%len)+len)%len; var step=1; if(currentIndex===0 && normalized===len-1) step=-1; else if(currentIndex===len-1 && normalized===0) step=1; else if(n<currentIndex) step=-1; currentIndex=findEnabledIndex(normalized, step); var activeName=sceneOrder[currentIndex]; scenes.forEach(function(sc){ var active=sc.getAttribute('data-scene')===activeName; sc.classList.remove('play-intro'); sc.classList.toggle('active', active); if(active){ void sc.offsetWidth; sc.classList.add('play-intro'); } }); activateSceneVideo(activeName); schedule(); }
+  function show(n){ if(pendingSiteVersion && reloadNewSite())return; var len=sceneOrder.length; var normalized=((n%len)+len)%len; var step=1; if(currentIndex===0 && normalized===len-1) step=-1; else if(currentIndex===len-1 && normalized===0) step=1; else if(n<currentIndex) step=-1; currentIndex=findEnabledIndex(normalized, step); var activeName=sceneOrder[currentIndex]; scenes.forEach(function(sc){ var active=sc.getAttribute('data-scene')===activeName; sc.classList.remove('play-intro'); sc.classList.toggle('active', active); if(active){ void sc.offsetWidth; sc.classList.add('play-intro'); } }); activateSceneVideo(activeName); schedule(); }
   function saveData(){ saveRemoteConfig(); Object.keys(defaults).forEach(function(k){ if(el(k)) data[k]=el(k).value; }); try{localStorage.setItem(storeKey, JSON.stringify(data));}catch(e){} apply(); panel.classList.remove('open'); show(currentIndex); clearTimeout(remoteScheduled); if(remoteConfig.mode==='remote'){applyRemoteCache();refreshRemote(true);}else{remoteCache=null;remoteStatus('Local settings mode — remote updates paused.');} }
   function resetData(){ data=Object.assign({},defaults); try{localStorage.removeItem(storeKey);}catch(e){} apply(); panel.classList.remove('open'); show(0); }
   function formatTime(d){ var h=d.getHours(), m=d.getMinutes(), am=h>=12?'PM':'AM'; h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+am; }
@@ -1036,7 +1076,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   });
   el('prev').addEventListener('click', function(){show(currentIndex-1)}); el('next').addEventListener('click', function(){show(currentIndex+1)}); el('settings').addEventListener('click', function(){panel.classList.add('open'); clearTimeout(timer);}); el('close').addEventListener('click', function(){panel.classList.remove('open'); schedule();}); el('save').addEventListener('click', saveData); el('reset').addEventListener('click', resetData); el('fullscreen').addEventListener('click', function(){var st=el('stage'); if(document.fullscreenElement){document.exitFullscreen();} else if(st.requestFullscreen){st.requestFullscreen().catch(function(){});} });
   document.addEventListener('keydown', function(e){ if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return; if(e.key==='ArrowRight') show(currentIndex+1); else if(e.key==='ArrowLeft') show(currentIndex-1); else if(e.key.toLowerCase()==='s'){panel.classList.toggle('open'); if(!panel.classList.contains('open')) schedule(); else clearTimeout(timer);} else if(e.key.toLowerCase()==='f'){el('fullscreen').click();} else if(e.code==='Space'){ e.preventDefault(); paused=!paused; if(!paused) schedule(); else clearTimeout(timer); } });
-  document.addEventListener('visibilitychange', function(){ if(document.hidden){clearTimeout(timer); stopAllVideos(); goldVideo.pause();} else {show(currentIndex);} });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden){clearTimeout(timer); stopAllVideos(); goldVideo.pause();} else {if(pendingSiteVersion && reloadNewSite())return; checkForSiteUpdate();show(currentIndex);} });
   if(el('sheetEndpoint'))el('sheetEndpoint').value=remoteConfig.endpoint;
   if(el('contentMode'))el('contentMode').value=remoteConfig.mode;
   applyRemoteCache();
