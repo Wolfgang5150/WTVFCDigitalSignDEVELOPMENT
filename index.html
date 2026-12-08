@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WTVFC Digital Signage v4.72</title>
-<meta name="wtvfc-build-version" content="4.72">
+<meta name="wtvfc-build-version" content="4.74">
 <style>
 *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#060912;color:#fff}
 body{font-family:Arial,Helvetica,sans-serif;user-select:none}
@@ -27,7 +27,7 @@ button,input,textarea{font:inherit}
 .screen-reader-status{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* v4.67 — Option 1: real Station 42 winter firehouse background and fully live Welcome scene.
    Every content element remains HTML, not part of the decorative image. */
-.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.72') center center/cover no-repeat}
+.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.74') center center/cover no-repeat}
 .welcome .scene-bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,9,30,.46) 0%,rgba(4,13,35,.13) 15%,rgba(3,13,40,.06) 28%,rgba(1,8,30,.45) 40%,rgba(1,8,30,.22) 58%,rgba(3,10,29,.48) 100%)}
 .welcome .welcome-border{position:absolute;inset:8px;border:5px solid #e5b958;box-shadow:inset 0 0 0 2px #77200b,inset 0 0 24px #080b22,0 0 12px #000b;z-index:2;pointer-events:none}
 .welcome .welcome-company{position:absolute;left:0;top:17px;width:1920px;z-index:4;text-align:center;text-shadow:0 3px 1px #341008,0 7px 12px #000e}
@@ -372,7 +372,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 </head>
 <body>
 <div class="viewport"><div id="frame" class="frame"><div id="stage" class="stage">
-<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.72" type="video/mp4"></video>
+<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.74" type="video/mp4"></video>
 <section class="scene welcome active" data-scene="welcome">
   <div class="scene-bg"></div><div class="welcome-border" aria-hidden="true"></div><div class="content">
     <div class="welcome-company" aria-label="Washington Township Volunteer Fire Company"><span class="company-main">WASHINGTON TOWNSHIP</span><span class="company-sub">VOLUNTEER FIRE COMPANY</span></div>
@@ -421,7 +421,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   </div>
 </section>
 <section class="scene promo" data-scene="promo">
-  <div class="scene-bg"><video id="promoVideo" muted playsinline preload="metadata"><source src="specialjackpot.mp4?site=v4.72" type="video/mp4"></video></div>
+  <div class="scene-bg"><video id="promoVideo" muted playsinline preload="metadata"><source src="specialjackpot.mp4?site=v4.74" type="video/mp4"></video></div>
   <div class="content serif center-stack" style="width:1700px;max-width:94%">
     <h1 class="date motion-slam" id="promoDate">December 7th</h1>
     <h2 class="title motion-rise" id="promoTitle">Additional Jackpot</h2>
@@ -431,13 +431,13 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   </div>
 </section>
 <section class="scene kitchen single-offer" data-scene="kitchen">
-  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.72" type="video/mp4"></video></div>
+  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.74" type="video/mp4"></video></div>
   <div class="content serif">
     <div class="frame-box" aria-hidden="true"></div>
     <div class="headline-wrap"><h1 class="headline" id="kitchenTitle">This Week's Kitchen Special</h1><div class="headline-line"></div></div>
     <div class="menu-layout">
       <div class="offer primary">
-        <div class="food-spot" aria-hidden="true"><img src="chili_cheese_hot_dog_feast.png?site=v4.72" alt=""></div>
+        <div class="food-spot" aria-hidden="true"><img src="chili_cheese_hot_dog_feast.png?site=v4.74" alt=""></div>
         <div class="dish-wrap">
           <h2 class="dish-title" id="kitchenSpecial1Title">Chili Cheese Dog</h2>
           <p class="dish-line" id="kitchenSpecial1Line1">with fries and a fountain drink</p>
@@ -447,7 +447,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
       </div>
       <div class="offer-divider"></div>
       <div class="offer secondary">
-        <div class="food-spot" aria-hidden="true"><img src="chili_cheese_hot_dog_feast.png?site=v4.72" alt=""></div>
+        <div class="food-spot" aria-hidden="true"><img src="chili_cheese_hot_dog_feast.png?site=v4.74" alt=""></div>
         <div class="dish-wrap">
           <h2 class="dish-title" id="kitchenSpecial2Title"></h2>
           <p class="dish-line" id="kitchenSpecial2Line1"></p>
@@ -462,25 +462,31 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 </section>
 
 <section class="scene poster-screen" data-scene="poster1">
-  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.72" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
+  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.74" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
+</section>
+<section class="scene poster-screen" data-scene="poster7">
+  <div class="scene-bg"><img src="additional-jackpot-rules-screen.webp?site=v4.74" alt="Tonight's Additional $5,000 Jackpot special game rules, including orange voucher limit, extra play cards, and winning pattern information"></div>
+</section>
+<section class="scene poster-screen" data-scene="poster8">
+  <div class="scene-bg"><img src="engagement-announcement-screen.webp?site=v4.74" alt="Congratulations Bridgett and Jeff on your engagement, wishing them a lifetime of happiness"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster5">
-  <div class="scene-bg"><img src="mistletoe-market-screen.webp?site=v4.72" alt="Mistletoe Market on Saturday, December 12, 2026 at Center on the Hill in Belle Vernon, Pennsylvania"></div>
+  <div class="scene-bg"><img src="mistletoe-market-screen.webp?site=v4.74" alt="Mistletoe Market on Saturday, December 12, 2026 at Center on the Hill in Belle Vernon, Pennsylvania"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster6">
-  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.72" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
+  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.74" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster2">
-  <div class="scene-bg"><img src="santas-helper-bash-screen.png?site=v4.72" alt="Santa's Helper Bash holiday event at Washington Township Volunteer Fire Company, December 13, 2026"></div>
+  <div class="scene-bg"><img src="santas-helper-bash-screen.png?site=v4.74" alt="Santa's Helper Bash holiday event at Washington Township Volunteer Fire Company, December 13, 2026"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster3">
-  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.72" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
+  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.74" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
 </section>
 <section class="scene poster-screen" data-scene="poster4">
-  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.72" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
+  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.74" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
 </section>
 </div></div></div>
-<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.71">v4.72</button>
+<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.74">v4.73</button>
 <div class="controls" id="kioskControls" hidden>
   <button id="prev" type="button">◀ Previous</button>
   <button id="next" type="button">▶ Next</button>
@@ -488,7 +494,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   <button id="settings" type="button">⚙ Settings</button>
 </div>
 <aside id="panel" class="panel">
-  <h2>WTVFC Digital Signage · v4.72</h2>
+  <h2>WTVFC Digital Signage · v4.74</h2>
   <p>Kitchen special screen with one featured food image and editable text fields, including an optional sandwich-only note.</p>
   <h3>Google Sheets — Remote Updates</h3>
   <p>The public, read-only Google Sheets endpoint is preconfigured for every device. Existing manually saved settings still work. The spreadsheet remains editable only by authorized editors.</p>
@@ -540,10 +546,14 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   <label for="kitchenSpecial2Line2Input">Second description line 2</label><input id="kitchenSpecial2Line2Input">
 
   <h3>Optional Static Screens</h3>
-  <p>These six static screens appear after Kitchen. Each defaults to 15 seconds, with its own duration and on/off control. When Google Sheets mode is active, the central sheet controls these values.</p>
+  <p>These eight static screens appear after Kitchen. Each defaults to 15 seconds, with its own duration and on/off control. When Google Sheets mode is active, the central sheet controls these values.</p>
   <div class="grid2">
     <div><label for="poster1Enabled">Gift Certificates screen</label><select id="poster1Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
     <div><label for="poster1Seconds">Gift Certificates duration (seconds)</label><input id="poster1Seconds" type="number" min="4" max="120" step="1"></div>
+    <div><label for="poster7Enabled">Additional $5,000 Jackpot Rules screen</label><select id="poster7Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+    <div><label for="poster7Seconds">Additional Jackpot Rules duration (seconds)</label><input id="poster7Seconds" type="number" min="4" max="120" step="1"></div>
+    <div><label for="poster8Enabled">Engagement Announcement screen</label><select id="poster8Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+    <div><label for="poster8Seconds">Engagement Announcement duration (seconds)</label><input id="poster8Seconds" type="number" min="4" max="120" step="1"></div>
     <div><label for="poster5Enabled">Mistletoe Market screen</label><select id="poster5Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
     <div><label for="poster5Seconds">Mistletoe Market duration (seconds)</label><input id="poster5Seconds" type="number" min="4" max="120" step="1"></div>
     <div><label for="poster6Enabled">Fayette City – Washington Township Lions Club screen</label><select id="poster6Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
@@ -560,7 +570,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 <script>
 (function(){
   var defaults={
-    welcomeSeconds:'12', jackpotSeconds:'8', gamesSeconds:'10', earlybirdSeconds:'8', promoSeconds:'8', kitchenSeconds:'10', poster1Seconds:'15', poster2Seconds:'15', poster3Seconds:'15', poster4Seconds:'15', poster5Seconds:'15', poster6Seconds:'15', poster1Enabled:'true', poster2Enabled:'true', poster3Enabled:'true', poster4Enabled:'true', poster5Enabled:'true', poster6Enabled:'true',
+    welcomeSeconds:'12', jackpotSeconds:'8', gamesSeconds:'10', earlybirdSeconds:'8', promoSeconds:'8', kitchenSeconds:'10', poster1Seconds:'15', poster2Seconds:'15', poster3Seconds:'15', poster4Seconds:'15', poster5Seconds:'15', poster6Seconds:'15', poster7Seconds:'15', poster8Seconds:'15', poster1Enabled:'true', poster2Enabled:'true', poster3Enabled:'true', poster4Enabled:'true', poster5Enabled:'true', poster6Enabled:'true', poster7Enabled:'true', poster8Enabled:'true',
     jackpot:'$1,350', jackpotCount:'in 51 numbers',
     bank:'$5,135+', envelopes:'Only 10 envelopes left!', quickie:'$1,973.50+', quickieCount:'in 60 numbers', allNighter:'$481+', allNighterCount:'in 17 numbers', stationBonus:'$1,000+',
     earlyGame4LabelInput:'Game 4', earlyGame5LabelInput:'Game 5', earlyGame4:'$900', earlyGame5:'$1000', earlyRedLabelInput:'Red Ball', earlyRed:'$1,500', earlyWhiteLabelInput:'White Ball', earlyWhite:'$100+',
@@ -693,8 +703,26 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
       localStorage.setItem('wtvfc_lions_screen_initialized_v470','1');
     }
   }catch(e){}
-  var sceneOrder=['welcome','jackpot','games','earlybird','promo','kitchen','poster1','poster5','poster6','poster2','poster3','poster4'];
-  var durationMap={welcome:'welcomeSeconds', jackpot:'jackpotSeconds', games:'gamesSeconds', earlybird:'earlybirdSeconds', promo:'promoSeconds', kitchen:'kitchenSeconds', poster1:'poster1Seconds', poster2:'poster2Seconds', poster3:'poster3Seconds', poster4:'poster4Seconds', poster5:'poster5Seconds', poster6:'poster6Seconds'};
+  // v4.73: Initialize the new Additional Jackpot Rules static screen without disturbing other saved settings.
+  try {
+    if(!localStorage.getItem('wtvfc_additional_jackpot_rules_screen_initialized_v473')){
+      if(typeof data.poster7Seconds==='undefined' || data.poster7Seconds==='') data.poster7Seconds='15';
+      if(typeof data.poster7Enabled==='undefined' || data.poster7Enabled==='') data.poster7Enabled='true';
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_additional_jackpot_rules_screen_initialized_v473','1');
+    }
+  }catch(e){}
+  // v4.74: Introduce the optional engagement announcement without resetting existing device settings.
+  try {
+    if(!localStorage.getItem('wtvfc_engagement_screen_initialized_v474')){
+      if(typeof data.poster8Seconds==='undefined' || data.poster8Seconds==='') data.poster8Seconds='15';
+      if(typeof data.poster8Enabled==='undefined' || data.poster8Enabled==='') data.poster8Enabled='true';
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_engagement_screen_initialized_v474','1');
+    }
+  }catch(e){}
+  var sceneOrder=['welcome','jackpot','games','earlybird','promo','kitchen','poster1','poster7','poster8','poster5','poster6','poster2','poster3','poster4'];
+  var durationMap={welcome:'welcomeSeconds', jackpot:'jackpotSeconds', games:'gamesSeconds', earlybird:'earlybirdSeconds', promo:'promoSeconds', kitchen:'kitchenSeconds', poster1:'poster1Seconds', poster2:'poster2Seconds', poster3:'poster3Seconds', poster4:'poster4Seconds', poster5:'poster5Seconds', poster6:'poster6Seconds', poster7:'poster7Seconds', poster8:'poster8Seconds'};
   var scenes=[].slice.call(document.querySelectorAll('.scene'));
   var currentIndex=0,timer=null,paused=false;
   var panel=document.getElementById('panel');
@@ -705,7 +733,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   Object.keys(videos).forEach(function(k){videos[k].loop=false; videos[k].muted=true; videos[k].playsInline=true;});
   function el(id){return document.getElementById(id)}
   function isTruthy(value){return String(value).toLowerCase()!=='false' && String(value)!=='0' && String(value).trim()!=='';}
-  function isSceneEnabled(sceneName){ if(sceneName==='poster1') return isTruthy(data.poster1Enabled); if(sceneName==='poster2') return isTruthy(data.poster2Enabled); if(sceneName==='poster3') return isTruthy(data.poster3Enabled); if(sceneName==='poster4') return isTruthy(data.poster4Enabled); if(sceneName==='poster5') return isTruthy(data.poster5Enabled); if(sceneName==='poster6') return isTruthy(data.poster6Enabled); return true; }
+  function isSceneEnabled(sceneName){ if(sceneName==='poster1') return isTruthy(data.poster1Enabled); if(sceneName==='poster2') return isTruthy(data.poster2Enabled); if(sceneName==='poster3') return isTruthy(data.poster3Enabled); if(sceneName==='poster4') return isTruthy(data.poster4Enabled); if(sceneName==='poster5') return isTruthy(data.poster5Enabled); if(sceneName==='poster6') return isTruthy(data.poster6Enabled); if(sceneName==='poster7') return isTruthy(data.poster7Enabled); if(sceneName==='poster8') return isTruthy(data.poster8Enabled); return true; }
   function findEnabledIndex(startIndex, step){ var len=sceneOrder.length; var idx=((startIndex%len)+len)%len; step=step<0?-1:1; for(var c=0;c<len;c++){ if(isSceneEnabled(sceneOrder[idx])) return idx; idx=(idx+step+len)%len; } return ((startIndex%len)+len)%len; }
   function currentWelcomeGreeting(now){ return (now.getDay()===1 && now.getHours()>=17) ? (data.mondayGreeting||'Welcome to Monday Night Bingo!') : (data.otherGreeting||'Join us for Monday Night Bingo!'); }
   // v4.67: Option 1 single-line illuminated headline. Each letter animates once per entry.
@@ -833,6 +861,8 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
     var poster1Scene=document.querySelector('.scene[data-scene="poster1"]'); if(poster1Scene) poster1Scene.style.display=isSceneEnabled('poster1')?'block':'none';
     var poster5Scene=document.querySelector('.scene[data-scene="poster5"]'); if(poster5Scene) poster5Scene.style.display=isSceneEnabled('poster5')?'block':'none';
     var poster6Scene=document.querySelector('.scene[data-scene="poster6"]'); if(poster6Scene) poster6Scene.style.display=isSceneEnabled('poster6')?'block':'none';
+    var poster7Scene=document.querySelector('.scene[data-scene="poster7"]'); if(poster7Scene) poster7Scene.style.display=isSceneEnabled('poster7')?'block':'none';
+    var poster8Scene=document.querySelector('.scene[data-scene="poster8"]'); if(poster8Scene) poster8Scene.style.display=isSceneEnabled('poster8')?'block':'none';
     var poster2Scene=document.querySelector('.scene[data-scene="poster2"]'); if(poster2Scene) poster2Scene.style.display=isSceneEnabled('poster2')?'block':'none';
     var poster3Scene=document.querySelector('.scene[data-scene="poster3"]'); if(poster3Scene) poster3Scene.style.display=isSceneEnabled('poster3')?'block':'none';
     var poster4Scene=document.querySelector('.scene[data-scene="poster4"]'); if(poster4Scene) poster4Scene.style.display=isSceneEnabled('poster4')?'block':'none';
@@ -865,7 +895,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
     'Early Birds':{weekly_heading:'earlybirdWeeklyTitleInput',game4_name:'earlyGame4LabelInput',game4_amount:'earlyGame4',game5_name:'earlyGame5LabelInput',game5_amount:'earlyGame5',red_ball_name:'earlyRedLabelInput',red_ball_amount:'earlyRed',white_ball_name:'earlyWhiteLabelInput',white_ball_amount:'earlyWhite'},
     'Additional Jackpot':{bingo_label:'promoBingoLabelInput',date_text:'promoDateInput',title:'promoTitle',amount:'promoAmountInput',note:'promoNoteInput'},
     'Kitchen Special':{title:'kitchenTitle',dish:'kitchenSpecial1TitleInput',description_1:'kitchenSpecial1Line1Input',description_2:'kitchenSpecial1Line2Input',price:'kitchenSpecial1PriceInput',second_dish:'kitchenSpecial2TitleInput',second_description_1:'kitchenSpecial2Line1Input',second_description_2:'kitchenSpecial2Line2Input',second_price:'kitchenSpecial2PriceInput',disclaimer:'kitchenDisclaimer'},
-    'General Settings':{welcome_seconds:'welcomeSeconds',jackpot_seconds:'jackpotSeconds',games_seconds:'gamesSeconds',earlybird_seconds:'earlybirdSeconds',promo_seconds:'promoSeconds',kitchen_seconds:'kitchenSeconds',gift_certificates_seconds:'poster1Seconds',gift_certificates_enabled:'poster1Enabled',mistletoe_market_seconds:'poster5Seconds',mistletoe_market_enabled:'poster5Enabled',lions_club_seconds:'poster6Seconds',lions_club_enabled:'poster6Enabled',santas_helper_seconds:'poster2Seconds',santas_helper_enabled:'poster2Enabled',facebook_qr_seconds:'poster3Seconds',facebook_qr_enabled:'poster3Enabled',guest_wifi_seconds:'poster4Seconds',guest_wifi_enabled:'poster4Enabled'}
+    'General Settings':{welcome_seconds:'welcomeSeconds',jackpot_seconds:'jackpotSeconds',games_seconds:'gamesSeconds',earlybird_seconds:'earlybirdSeconds',promo_seconds:'promoSeconds',kitchen_seconds:'kitchenSeconds',gift_certificates_seconds:'poster1Seconds',gift_certificates_enabled:'poster1Enabled',additional_jackpot_rules_seconds:'poster7Seconds',additional_jackpot_rules_enabled:'poster7Enabled',engagement_announcement_seconds:'poster8Seconds',engagement_announcement_enabled:'poster8Enabled',mistletoe_market_seconds:'poster5Seconds',mistletoe_market_enabled:'poster5Enabled',lions_club_seconds:'poster6Seconds',lions_club_enabled:'poster6Enabled',santas_helper_seconds:'poster2Seconds',santas_helper_enabled:'poster2Enabled',facebook_qr_seconds:'poster3Seconds',facebook_qr_enabled:'poster3Enabled',guest_wifi_seconds:'poster4Seconds',guest_wifi_enabled:'poster4Enabled'}
   };
   var remotePending=false,remoteLastCheck=0,remoteTimer=null,remoteScheduled=null;
   function remoteStatus(msg){if(el('sheetStatus'))el('sheetStatus').textContent=msg;}
@@ -910,7 +940,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   /* v4.72: Check the published GitHub Pages index.html independently of
      Google Sheets. If a newer version exists, reload on the next slide change;
      a timeout handles players whose slide rotation has stopped. */
-  var runningSiteVersion='4.72';
+  var runningSiteVersion='4.74';
   var pendingSiteVersion='';
   var checkingSiteVersion=false;
   var pendingVersionTimer=null;
