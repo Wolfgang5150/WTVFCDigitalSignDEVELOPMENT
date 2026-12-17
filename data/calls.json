@@ -1,0 +1,55 @@
+{
+  "year": 2026,
+  "asOf": "2026-12-17",
+  "source": "https://wtvfc42.org/",
+  "months": [
+    {
+      "month": "Jan",
+      "calls": 34
+    },
+    {
+      "month": "Feb",
+      "calls": 37
+    },
+    {
+      "month": "Mar",
+      "calls": 51
+    },
+    {
+      "month": "Apr",
+      "calls": 28
+    },
+    {
+      "month": "May",
+      "calls": 35
+    },
+    {
+      "month": "Jun",
+      "calls": 56
+    },
+    {
+      "month": "Jul",
+      "calls": 55
+    },
+    {
+      "month": "Aug",
+      "calls": 38
+    },
+    {
+      "month": "Sep",
+      "calls": 20
+    },
+    {
+      "month": "Oct",
+      "calls": 32
+    },
+    {
+      "month": "Nov",
+      "calls": 20
+    },
+    {
+      "month": "Dec",
+      "calls": 12
+    }
+  ]
+}

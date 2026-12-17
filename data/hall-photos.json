@@ -1,0 +1,54 @@
+{
+  "socialHall": [
+    {
+      "src": "../assets/images/hall/social-hall-1.webp",
+      "caption": "Social Hall exterior"
+    },
+    {
+      "src": "../assets/images/hall/social-hall-2.webp",
+      "caption": "Social Hall main floor"
+    },
+    {
+      "src": "../assets/images/hall/social-hall-3.webp",
+      "caption": "Social Hall interior wide view"
+    },
+    {
+      "src": "../assets/images/hall/social-hall-4.webp",
+      "caption": "Social Hall front entrance"
+    },
+    {
+      "src": "../assets/images/hall/social-hall-5.webp",
+      "caption": "Social Hall lobby area"
+    },
+    {
+      "src": "../assets/images/hall/social-hall-6.webp",
+      "caption": "Social Hall entry and doors"
+    }
+  ],
+  "smallHall": [
+    {
+      "src": "../assets/images/hall/small-hall-1.webp",
+      "caption": "Small Hall interior"
+    },
+    {
+      "src": "../assets/images/hall/small-hall-2.webp",
+      "caption": "Small Hall wide view"
+    },
+    {
+      "src": "../assets/images/hall/small-hall-3.webp",
+      "caption": "Small Hall alternate angle"
+    },
+    {
+      "src": "../assets/images/hall/small-hall-4.webp",
+      "caption": "Small Hall restroom"
+    },
+    {
+      "src": "../assets/images/hall/small-hall-5.webp",
+      "caption": "Small Hall restroom alternate view"
+    },
+    {
+      "src": "../assets/images/hall/small-hall-6.webp",
+      "caption": "Small Hall kitchen"
+    }
+  ]
+}
