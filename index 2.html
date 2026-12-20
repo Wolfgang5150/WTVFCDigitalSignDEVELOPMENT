@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WTVFC Digital Signage v4.81</title>
+<meta name="wtvfc-build-version" content="4.81">
+<style>
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#060912;color:#fff}
+body{font-family:Arial,Helvetica,sans-serif;user-select:none}
+button,input,textarea{font:inherit}
+.viewport{position:fixed;inset:0;display:grid;place-items:center;background:#05070b}
+.frame{position:relative;overflow:hidden;background:#000}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:top left;background:#0a0f1f;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.scene.active{opacity:1;pointer-events:auto}
+.scene-bg,.scene-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.blue-bg{background:radial-gradient(circle at 30% 20%, #2c69c8 0, #17428d 25%, #0a1f52 58%, #071532 100%)}
+.content{position:absolute;inset:0;z-index:3}
+.serif{font-family:Times, 'Times New Roman', serif;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.money{font-family:Times, 'Times New Roman', serif;font-weight:700;color:#fff;line-height:1;text-shadow:0 4px 14px rgba(0,0,0,.58);white-space:nowrap;display:inline-block;overflow:visible;padding-bottom:.10em}
+.sup-dollar{display:inline-block;font-size:.42em;position:relative;top:-0.56em;margin-right:.04em;vertical-align:baseline}
+.sup-cents{display:inline-block;font-size:.42em;position:relative;top:-0.52em;margin-left:.03em;vertical-align:baseline}
+.amount-plus{display:inline-block;font-size:.42em;position:relative;top:-0.55em;margin-left:.06em;vertical-align:baseline}
+.tint-box{background:rgba(4,17,48,.50);border:2px solid rgba(255,255,255,.42);border-radius:34px;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.center-stack{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:1500px;max-width:88%}
+.screen-reader-status{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* v4.67 — Option 1: real Station 42 winter firehouse background and fully live Welcome scene.
+   Every content element remains HTML, not part of the decorative image. */
+.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.81') center center/cover no-repeat}
+.welcome .scene-bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,9,30,.46) 0%,rgba(4,13,35,.13) 15%,rgba(3,13,40,.06) 28%,rgba(1,8,30,.45) 40%,rgba(1,8,30,.22) 58%,rgba(3,10,29,.48) 100%)}
+.welcome .welcome-border{position:absolute;inset:8px;border:5px solid #e5b958;box-shadow:inset 0 0 0 2px #77200b,inset 0 0 24px #080b22,0 0 12px #000b;z-index:2;pointer-events:none}
+.welcome .welcome-company{position:absolute;left:0;top:17px;width:1920px;z-index:4;text-align:center;text-shadow:0 3px 1px #341008,0 7px 12px #000e}
+.welcome .welcome-company .company-main{display:block;font:900 71px/.98 Georgia,'Times New Roman',serif;letter-spacing:1.4px;white-space:nowrap;color:#fff0bd;-webkit-text-stroke:1px #653412}
+.welcome .welcome-company .company-sub{display:block;margin-top:7px;font:800 35px/1 Georgia,'Times New Roman',serif;letter-spacing:6px;color:#fff1c7}
+.welcome .welcome-company:after{content:"";display:block;height:3px;margin:11px 260px 0;background:linear-gradient(90deg,transparent,#f5d67c 20%,#fff2a8 50%,#f5d67c 80%,transparent)}
+/* Greeting is one centered line, as in the chosen mockup. The JS fits actual glyph widths. */
+.welcome-message{position:absolute;left:58px;right:58px;top:397px;height:119px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:4;font:italic 900 108px/1 Georgia,'Times New Roman',serif;letter-spacing:-2.5px;color:#fff0b2;text-shadow:0 3px 1px #a83b07,0 6px 0 #6e2308,0 10px 15px #000,0 0 16px #ffb83a;white-space:nowrap;pointer-events:none}
+.welcome-message .welcome-line{display:block;white-space:nowrap;max-width:100%}
+.welcome-message .neon-letter{display:inline-block;white-space:pre;vertical-align:baseline}
+.welcome.play-intro .welcome-message .neon-letter{animation:wtvfc-neon-letter 1.9s ease both;animation-delay:calc(var(--i)*24ms)}
+@keyframes wtvfc-neon-letter{0%,8%,14%,24%{opacity:.15;text-shadow:none}10%,18%,26%{opacity:.9;text-shadow:0 0 14px #ffd36f}45%,100%{opacity:1;text-shadow:0 0 8px #ffeac4,0 0 20px #f79636}}
+@media(prefers-reduced-motion:reduce){.welcome.play-intro .welcome-message .neon-letter{animation:none;opacity:1}}
+.welcome-info{position:absolute;top:526px;left:98px;right:98px;height:105px;z-index:5;display:flex;align-items:center;justify-content:center;gap:35px;padding:0 48px;background:linear-gradient(180deg,#a9131aec,#5e020bec 82%,#39030bed);border:4px solid #f5c85d;border-radius:60px;box-shadow:0 5px 0 #6e230b,0 10px 26px #000b,inset 0 0 16px #d7332b88;font:800 60px/1 Georgia,'Times New Roman',serif;text-align:center;white-space:nowrap;color:#fff6d9;text-shadow:0 3px 7px #000c}
+.welcome-date,.welcome-clock{font:inherit;white-space:nowrap;color:inherit;font-variant-numeric:tabular-nums}
+.welcome-clock{font-size:1.07em}
+.welcome-bullet{height:60px;width:3px;background:#ffe6a0;opacity:.94;font-size:0;flex:none}
+.clock-colon{display:inline-block;animation:wtvfc-colon-blink 1s steps(1,end) infinite}
+@keyframes wtvfc-colon-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.clock-colon{animation:none;opacity:1}}
+/* Keep each independent weather card readable like the approved four-panel concept.
+   The existing Open-Meteo hourly forecast and animated SVG icon engine are unchanged. */
+.welcome .weather-wrap{position:absolute;left:64px;right:64px;bottom:35px;height:402px;padding:0;z-index:4;border:0;border-radius:0;background:transparent;box-shadow:none}
+.welcome .weather-head{display:flex;justify-content:center;align-items:center;position:relative;height:72px;gap:16px;padding:0 22px;border-radius:16px;background:linear-gradient(180deg,#fff3bbf5,#d6a048f2);border:3px solid #8d4b13;box-shadow:0 5px 12px #000b;color:#341905}
+.welcome .weather-title{font:900 35px/1 Georgia,'Times New Roman',serif;letter-spacing:0;white-space:nowrap;text-align:center;color:#371e0b;text-shadow:0 1px #fff7d5}
+.welcome .weather-title span{color:inherit;font-weight:inherit;letter-spacing:0;text-transform:none}
+.welcome .weather-title #forecastTitle{text-transform:uppercase}
+.welcome .weather-updated{position:absolute;right:12px;bottom:3px;font:700 14px Arial,sans-serif;color:#754914;opacity:.86}
+.welcome .forecast-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
+.welcome .slot{height:305px;min-height:305px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:0;text-align:center;padding:14px 8px 11px;border:4px solid #f6cb61;border-radius:40px;background:linear-gradient(180deg,#103e75f5 0%,#061d47f9 42%,#061835f9 100%);box-shadow:inset 0 0 18px #3987d32f,0 7px 18px #000a,0 0 0 2px #5c280e;overflow:hidden}
+.welcome .wx-time{font:900 50px/1 Georgia,'Times New Roman',serif;color:#fff8e8;text-shadow:0 4px 6px #000b;white-space:nowrap}
+.welcome .wx-main{display:flex;align-items:center;justify-content:center;gap:7px;min-height:151px;flex:0 0 151px}
+.welcome .wx-icon{width:132px;height:132px;flex:0 0 132px;display:flex;align-items:center;justify-content:center;margin:0}
+.welcome .wx-icon svg{width:131px;height:131px;overflow:visible;filter:drop-shadow(0 7px 4px #0009)}
+.welcome .wx-temp{font:900 103px/.98 Georgia,'Times New Roman',serif;color:#fff;letter-spacing:-5px;white-space:nowrap;text-shadow:0 5px 8px #000b}
+.welcome .wx-pop{margin:0;font:900 39px/1 Georgia,'Times New Roman',serif;color:#e7f2ff;white-space:nowrap;text-shadow:0 3px 4px #000b}
+/* Animated weather icons */
+.awx .sun-core{fill:#ffd86a}.awx .sun-ray{stroke:#ffd86a;stroke-width:3.6;stroke-linecap:round}.awx .cloud-fill{fill:#eef4ff}.awx .cloud-stroke{stroke:#dce6f7;stroke-width:2;fill:none}.awx .drop{stroke:#77c4ff;stroke-width:3.2;stroke-linecap:round}.awx .flake{fill:#eef7ff}.awx .bolt{fill:#ffd04b}.awx .mist{stroke:#dfe8f6;stroke-width:3.2;stroke-linecap:round}.awx .sun-rays{transform-origin:32px 32px;animation:awx-rotate 16s linear infinite}.awx-sun .sun-core,.awx-partly .sun-core{animation:awx-pulse 3.6s ease-in-out infinite}.awx-cloud .cloud-group,.awx-rain .cloud-group,.awx-drizzle .cloud-group,.awx-storm .cloud-group,.awx-snow .cloud-group{animation:awx-drift 4.2s ease-in-out infinite}.awx-rain .d1{animation:awx-rain 1.05s linear -.1s infinite}.awx-rain .d2{animation:awx-rain 1.15s linear -.45s infinite}.awx-rain .d3{animation:awx-rain 1.1s linear -.75s infinite}.awx-drizzle .d1{animation:awx-rain 1.5s linear -.1s infinite}.awx-drizzle .d2{animation:awx-rain 1.7s linear -.45s infinite}.awx-storm .d1{animation:awx-rain 1s linear -.1s infinite}.awx-storm .d2{animation:awx-rain 1.15s linear -.45s infinite}.awx-storm .bolt{animation:awx-flash 2.6s steps(1,end) infinite}.awx-snow .f1{animation:awx-snow 2.5s ease-in-out -.2s infinite}.awx-snow .f2{animation:awx-snow 2.7s ease-in-out -.9s infinite}.awx-snow .f3{animation:awx-snow 2.9s ease-in-out -1.2s infinite}.awx-fog .mist1{animation:awx-fog 5s ease-in-out infinite}.awx-fog .mist2{animation:awx-fog 5.5s ease-in-out -.9s infinite}.awx-fog .mist3{animation:awx-fog 6s ease-in-out -1.6s infinite}.awx-partly .cloud-group{animation:awx-drift 4.4s ease-in-out infinite}.awx-partly .sun-rays{transform-origin:21px 25px;transform-box:view-box}
+@keyframes awx-rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes awx-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.92}}
+@keyframes awx-drift{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+@keyframes awx-rain{0%{opacity:0;transform:translateY(-2px)}20%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+@keyframes awx-snow{0%{opacity:0;transform:translate(0,-2px)}20%{opacity:1}50%{transform:translate(1px,3px)}100%{opacity:0;transform:translate(-1px,8px)}}
+@keyframes awx-flash{0%,82%,100%{opacity:0}84%,87%{opacity:1}88%,90%{opacity:0}91%,94%{opacity:1}95%{opacity:0}}
+@keyframes awx-fog{0%,100%{transform:translateX(-2px);opacity:.86}50%{transform:translateX(3px);opacity:1}}
+/* Prefer macOS Times Bold (Times-Bold), not Times New Roman Bold. Welcome untouched. */
+.scene:not(.welcome) .content{font-family:Times,'Times New Roman',serif;font-weight:700}
+/* Screen 2: This Week's Jackpot! */
+.jackpot .title{font-size:120px;line-height:1.02;margin:0 0 14px;font-weight:700}
+.jackpot .amount{font-size:360px;line-height:.92;margin:0;overflow:visible}
+.jackpot .count{font-size:72px;line-height:1.05;margin-top:44px;font-weight:700}
+/* v4.67: Jackpot-style weekly headline above existing 2x2 card layouts. */
+.games .weekly-screen-title,.earlybird .weekly-screen-title{
+  position:absolute;top:30px;left:110px;right:110px;margin:0;
+  font-size:96px;line-height:1.05;font-weight:700;text-align:center;
+  white-space:nowrap;color:#fff!important;
+  text-shadow:0 0 5px rgba(255,255,255,.95),0 0 19px rgba(255,255,255,.62),
+    0 0 42px rgba(255,255,255,.32),0 5px 10px rgba(0,0,0,.85);
+}
+/* Screen 3: Tonight games, fixed explicit layout */
+.games .box{position:absolute;width:760px;height:338px;padding:22px 28px;text-align:center}
+.games .box.bank{left:150px;top:168px}.games .box.quickie{left:1010px;top:168px}
+.games .box.all{left:150px;top:554px}.games .box.station{left:1010px;top:554px}
+.games .label{font-size:62px;line-height:1.02;font-weight:700;margin:0 0 6px}
+.games .label.single{margin-top:4px}
+.games .amount{display:flex;align-items:flex-end;justify-content:center;gap:0;line-height:.92;margin-top:2px;overflow:visible}
+.games .amount.bankamt{font-size:178px}.games .amount.quickieamt{font-size:160px}.games .amount.allamt{font-size:178px}.games .amount.stationamt{font-size:174px}
+.games .note{position:absolute;left:26px;right:26px;bottom:12px;font-size:54px;line-height:1.02;font-weight:700}
+.games .note.small{font-size:50px}
+/* Screen 4: Early bird, fixed explicit layout */
+/* v4.39: Four equal Early Bird / Ball boxes, matching Game Prizes 2x2 layout. */
+.earlybird .card{position:absolute;width:760px;height:338px;padding:22px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.earlybird .card.left{left:150px;top:168px}.earlybird .card.right{left:1010px;top:168px}
+.earlybird .card.red{left:150px;top:554px}.earlybird .card.white{left:1010px;top:554px}
+.earlybird .label{font-size:70px;line-height:1.02;font-weight:700;margin:0 0 12px}
+.earlybird .amount{font-size:188px;line-height:1.0;margin:0;overflow:visible}
+.scene.earlybird.play-intro .card.right .motion-slam{animation-delay:.12s}
+.scene.earlybird.play-intro .card.red .motion-slam{animation-delay:.24s}
+.scene.earlybird.play-intro .card.white .motion-slam{animation-delay:.36s}
+/* Screen 5: promo */
+.promo .date{font-size:124px;line-height:1;margin:0 0 4px;font-weight:700}
+.promo .title{font-size:138px;line-height:1.02;margin:0 auto 12px;font-weight:700;max-width:1520px;text-wrap:balance}
+.promo .amount{font-size:340px;line-height:.88;margin:0 0 16px}
+/* Reflow the promo so the date, jackpot heading and amount rise and Monday Night Bingo sits below them. */
+.promo .center-stack{top:47%}
+.promo .promo-bingo-label{font-size:77px;line-height:1.06;margin:0 auto 18px;font-weight:700;color:#fff1c6;text-shadow:0 4px 12px #000}
+.promo .note{font-size:50px;line-height:1.16;font-weight:700;max-width:1700px;margin:0 auto}
+/* Screen 6: kitchen */
+.kitchen .frame-box{position:absolute;left:96px;right:96px;top:96px;bottom:96px;background:rgba(8,18,34,.50);border-radius:46px;border:2px solid rgba(255,255,255,.18);box-shadow:0 18px 54px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.06)}
+.kitchen .headline-wrap{position:absolute;left:150px;right:150px;top:160px;display:flex;align-items:flex-end;gap:26px}
+.kitchen .headline{font-size:116px;line-height:.95;font-weight:700;margin:0;white-space:nowrap}
+.kitchen .headline-line{height:4px;background:rgba(255,255,255,.85);flex:1;transform:translateY(-16px)}
+.kitchen .bottom-line{position:absolute;left:150px;right:150px;bottom:146px;height:4px;background:rgba(255,255,255,.85)}
+.kitchen .disclaimer{position:absolute;right:150px;bottom:102px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18px;line-height:1.15;font-weight:400;letter-spacing:.01em;color:rgba(255,255,255,.82);text-align:right;text-shadow:0 1px 2px rgba(0,0,0,.65);max-width:900px}
+/* v4.67: Supports either one featured kitchen special or two stacked specials.
+   If the second special is blank, the kitchen page automatically switches to a single-offering layout. Text and price fields remain live Google Sheets values.
+   Original 1920×1080 artwork stage. All sizes preserve proportions. */
+.kitchen .menu-layout{position:absolute;inset:0;pointer-events:none}
+.kitchen .offer{position:absolute;left:154px;right:149px;display:grid;grid-template-columns:390px minmax(0,1fr) 292px;gap:32px;align-items:center}
+.kitchen .offer.primary{top:310px;height:290px}
+.kitchen .offer.secondary{top:635px;height:228px}
+.kitchen .food-spot{position:relative;width:390px;height:100%;display:flex;align-items:center;justify-content:center}
+.kitchen .food-spot img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(0,0,0,.32));animation:kitchen-food-rock 5.5s ease-in-out infinite;transform-origin:center}
+.kitchen .offer.secondary .food-spot img{animation-delay:.35s}
+@keyframes kitchen-food-rock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.kitchen .dish-wrap{min-width:0;text-align:left}
+.kitchen .dish-title{font-size:77px;line-height:.98;font-weight:700;margin:0 0 12px;overflow-wrap:normal}
+.kitchen .dish-line{font-size:44px;line-height:1.07;font-weight:700;margin:0 0 5px;color:#ffe1a3}
+.kitchen .dish-line:empty{display:none}
+.kitchen .offer.secondary .dish-title{font-size:84px}
+.kitchen .offer.secondary .dish-line{font-size:48px}
+.kitchen .price-card{width:292px;height:182px;display:flex;align-items:center;justify-content:center;border-radius:30px}
+.kitchen .money.price{font-size:135px;line-height:1;font-weight:700;margin:0;white-space:nowrap}
+.kitchen .offer-divider{position:absolute;left:169px;right:169px;top:619px;height:3px;background:rgba(255,255,255,.7)}
+.kitchen.single-offer .offer.primary{top:352px;height:360px;left:170px;right:175px;grid-template-columns:430px minmax(0,1fr) 300px;gap:44px}
+.kitchen.single-offer .offer.primary .food-spot{width:430px}
+.kitchen.single-offer .offer.primary .dish-title{font-size:96px;line-height:.98;margin:0 0 18px}
+.kitchen.single-offer .offer.primary .dish-line{font-size:52px;line-height:1.1;margin:0 0 8px;color:#ffe1a3}
+.kitchen.single-offer .offer.primary .price-card{width:300px;height:190px}
+.kitchen.single-offer .offer.primary .money.price{font-size:138px}
+.kitchen.single-offer .offer.secondary,.kitchen.single-offer .offer-divider{display:none}
+.kitchen.single-offer .offer.primary #kitchenSpecial1Line2{font-size:42px;line-height:1.15;white-space:normal}
+/* v4.80: One featured food image on the left; two independently priced menu choices. */
+.kitchen.two-offer-one-image .offer.primary .food-spot{height:490px;width:420px;align-self:start;transform:translateY(-8px);z-index:2}
+.kitchen.two-offer-one-image .offer.secondary .food-spot{visibility:hidden}
+.kitchen.two-offer-one-image .offer.primary{top:320px;height:270px}
+.kitchen.two-offer-one-image .offer.secondary{top:625px;height:225px}
+.kitchen.two-offer-one-image .offer-divider{top:660px;left:580px;right:490px}
+.kitchen.two-offer-one-image .offer.secondary .dish-title{font-size:78px}
+.kitchen.two-offer-one-image .offer.secondary .dish-line{font-size:43px}
+
+@media (prefers-reduced-motion:reduce){.kitchen .food-spot img{animation:none!important}}
+/* v4.30: unattended signage hides idle mouse even in Chrome --kiosk mode.
+   Any pointer movement immediately restores it; controls/settings keep it visible. */
+body.cursor-idle, body.cursor-idle * { cursor:none !important; }
+
+/* v4.67: Optional static poster screens added after Kitchen. */
+.poster-screen .scene-bg{background:#020611;display:flex;align-items:center;justify-content:center}
+.poster-screen .scene-bg img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* v4.30: discreet version-triggered controls; hidden even in Chrome kiosk mode. */
+.version-trigger{position:fixed;right:8px;bottom:5px;z-index:35;padding:7px 5px;background:transparent;border:0;border-radius:5px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:200;font-size:14px;letter-spacing:.04em;line-height:1;color:rgba(255,255,255,.57);text-shadow:0 1px 2px rgba(0,0,0,.8);cursor:pointer}
+.version-trigger:hover,.version-trigger:focus-visible,.version-trigger[aria-expanded="true"]{color:#fff2c5;background:rgba(8,13,25,.75);outline:1px solid rgba(255,218,140,.32)}
+.controls{position:fixed;right:12px;bottom:40px;z-index:35;display:flex;flex-direction:column;gap:5px;padding:9px;border:1px solid rgba(255,215,143,.45);border-radius:12px;background:rgba(11,19,36,.96);box-shadow:0 8px 28px #000b;min-width:165px}
+.controls[hidden]{display:none!important}
+.controls button{width:100%;text-align:left}
+.controls button,.panel button{border:1px solid #6a7dab;border-radius:8px;padding:10px 14px;background:#18233a;color:#fff;font-weight:700;cursor:pointer}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#0e1728;color:#fff;padding:22px;overflow:auto;z-index:40;display:none;box-shadow:-18px 0 40px rgba(0,0,0,.55)}.panel.open{display:block}
+.panel h2{margin:0 0 4px}.panel h3{margin:20px 0 8px;color:#f2d38a}.panel p{color:#d7deef;font-size:13px;line-height:1.45}
+.panel label{display:block;margin:11px 0 5px;font-size:13px;font-weight:700}
+.panel input,.panel textarea{width:100%;padding:9px 10px;border-radius:6px;border:1px solid #60708f;background:#1d2940;color:#fff}
+.panel textarea{min-height:68px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.small{font-size:12px;color:#c8d2ea}
+
+/* v4.5: Gold typographic hierarchy; welcome styling unchanged. */
+.scene:not(.welcome) .content.serif,
+.scene:not(.welcome) .content.serif .title,
+.scene:not(.welcome) .content.serif .date,
+.scene:not(.welcome) .content.serif .count,
+.scene:not(.welcome) .content.serif .label,
+.scene:not(.welcome) .content.serif .note,
+.scene:not(.welcome) .content.serif .headline,
+.scene:not(.welcome) .content.serif .dish-title,
+.scene:not(.welcome) .content.serif .dish-line { color:#ffd78f; }
+.scene:not(.welcome) .money,
+.scene:not(.welcome) .money .sup-dollar,
+.scene:not(.welcome) .money .sup-cents,
+.scene:not(.welcome) .money .amount-plus { color:#fff; }
+
+/* v4.6: targeted label changes. Welcome remains unchanged. */
+.scene.promo .content.serif .date,
+.scene.kitchen .content.serif .headline,
+.scene.kitchen .content.serif .dish-title { color:#ffffff; }
+.scene.jackpot .content.serif .title {
+  text-shadow:0 0 5px rgba(255,255,255,.95),
+              0 0 19px rgba(255,255,255,.62),
+              0 0 42px rgba(255,255,255,.32),
+              0 5px 10px rgba(0,0,0,.85);
+}
+
+/* v4.7: entrance motion. Each effect runs once when a scene becomes active. */
+.scene:not(.welcome) .motion-slam,
+.scene:not(.welcome) .motion-rise,
+.scene:not(.welcome) .motion-gold { animation:none; }
+.scene.play-intro .motion-slam {animation: wtvfc-slam 1.05s cubic-bezier(.19,.95,.27,1) both;transform-origin:center center;}
+.scene.play-intro .motion-rise {animation: wtvfc-rise 1.2s cubic-bezier(.16,1,.3,1) both;}
+/* v4.8: Original glint (superseded by v4.11 gold shimmer).
+   Important: don't let the dark price text-shadow show through the clipped
+   transparent gradient (it created a muddy grey/silver fill in v4.7). */
+.scene.play-intro .motion-gold,
+.scene.play-intro .motion-gold .sup-dollar,
+.scene.play-intro .motion-gold .sup-cents,
+.scene.play-intro .motion-gold .amount-plus {
+  background-image:linear-gradient(100deg,
+    #ffffff 0%, #ffffff 36%,
+    #fff0b8 42%, #ffce46 46%, #fffce7 50%,
+    #ffcb37 54%, #ffeaa6 58%,
+    #ffffff 64%, #ffffff 100%);
+  background-size:300% 100%;
+  background-position:100% 0;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none;
+  animation:wtvfc-metallic 2.2s ease-in-out .35s 1 both;
+}
+/* Keep just a subtle silhouette shadow separate from the transparent text fill. */
+.scene.play-intro .motion-gold {filter:drop-shadow(0 4px 4px rgba(0,0,0,.30));}
+@keyframes wtvfc-slam {
+  0%{opacity:0;transform:scale(1.6);filter:blur(8px)}
+  29%{opacity:1;transform:scale(.94);filter:blur(0)}
+  43%{transform:scale(1.035)}
+  59%,100%{opacity:1;transform:scale(1);filter:blur(0)}
+}
+@keyframes wtvfc-rise {
+  0%{opacity:0;transform:translateY(56px)}
+  38%{opacity:1;transform:translateY(-5px)}
+  56%,100%{opacity:1;transform:translateY(0)}
+}
+@keyframes wtvfc-metallic {
+  0%{background-position:100% 0}
+  100%{background-position:0% 0}
+}
+/* Stagger titles in the four fixed game cards. Never animate the boxes themselves. */
+.scene.games.play-intro .box:nth-of-type(2) .motion-slam{animation-delay:.12s}
+.scene.games.play-intro .box:nth-of-type(3) .motion-slam{animation-delay:.24s}
+.scene.games.play-intro .box:nth-of-type(4) .motion-slam{animation-delay:.36s}
+.scene.games.play-intro .box:nth-of-type(2) .motion-gold,
+.scene.games.play-intro .box:nth-of-type(2) .motion-gold .sup-dollar,
+.scene.games.play-intro .box:nth-of-type(2) .motion-gold .sup-cents,
+.scene.games.play-intro .box:nth-of-type(2) .motion-gold .amount-plus{animation-delay:.55s}
+.scene.games.play-intro .box:nth-of-type(3) .motion-gold,
+.scene.games.play-intro .box:nth-of-type(3) .motion-gold .sup-dollar,
+.scene.games.play-intro .box:nth-of-type(3) .motion-gold .sup-cents,
+.scene.games.play-intro .box:nth-of-type(3) .motion-gold .amount-plus{animation-delay:.75s}
+.scene.games.play-intro .box:nth-of-type(4) .motion-gold,
+.scene.games.play-intro .box:nth-of-type(4) .motion-gold .sup-dollar,
+.scene.games.play-intro .box:nth-of-type(4) .motion-gold .sup-cents,
+.scene.games.play-intro .box:nth-of-type(4) .motion-gold .amount-plus{animation-delay:.95s}
+.scene.promo.play-intro .motion-rise{animation-delay:.26s}
+.scene.promo.play-intro .motion-rise:last-child{animation-delay:.65s}
+.scene.promo.play-intro .motion-gold{animation-delay:.54s}
+@media (prefers-reduced-motion:reduce){
+ .scene.play-intro .motion-slam,.scene.play-intro .motion-rise,.scene.play-intro .motion-gold,
+ .scene.play-intro .motion-gold .sup-dollar,.scene.play-intro .motion-gold .sup-cents,
+ .scene.play-intro .motion-gold .amount-plus{animation:none!important;filter:none!important;opacity:1!important}
+}
+
+/* v4.9+: One continuous shared video across jackpot, games and earlybird. */
+.gold-sequence-video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;}
+.scene {z-index:1;}
+.scene.jackpot .scene-bg,.scene.games .scene-bg,.scene.earlybird .scene-bg {background:transparent!important;}
+/* Jackpot title stays in the secondary warm light-gold family, with depth but no extra animation beyond Slam. */
+.scene.jackpot .content.serif .title {color:#fff1c6!important;filter:none;}
+/* 7pt equivalent at the native 1920x1080 canvas, very discreet, always visible. */
+.build-version {position:absolute;z-index:12;right:10px;bottom:8px;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:14px;font-weight:200;letter-spacing:.04em;color:rgba(255,255,255,.55);line-height:1;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.7);}
+/* v4.30: Polished casino gold. Layered burnished/bright gold bands and
+   overlapping traveling specular glints. No fixed !important background-position:
+   such a rule blocked keyframe motion in the previous version. */
+.scene.play-intro .motion-gold,
+.scene.play-intro .motion-gold .sup-dollar,
+.scene.play-intro .motion-gold .sup-cents,
+.scene.play-intro .motion-gold .amount-plus {
+  background-image:
+    repeating-linear-gradient(109deg,
+      transparent 0%, transparent 10%,
+      rgba(255,255,233,.0) 13%, rgba(255,255,231,.98) 15%,
+      rgba(255,239,154,.60) 17%, transparent 20%,
+      transparent 39%, rgba(255,246,186,.10) 41%,
+      rgba(255,255,240,.94) 43%, rgba(255,217,82,.65) 45%,
+      transparent 48%, transparent 100%),
+    linear-gradient(180deg,
+      #fff8dc 0%,#ffeeb0 13%,#e8b649 29%,
+      #ffe589 42%,#fffbe9 49%,#edc458 57%,
+      #d5a02f 72%,#ffe092 85%,#fff2c4 100%) !important;
+  background-size:300% 100%,100% 100% !important;
+  /* The two layers move independently: flowing reflections across fixed gold texture. */
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  color:#e7b13b !important;
+  text-shadow:none !important;
+  animation:wtvfc-casino-gold 3.0s linear infinite !important;
+}
+/* v4.30: sharply defined raised lettering, not a diffuse halo.
+   A hard bronze offset shadow gives depth; a narrowly feathered champagne
+   light adds separation without softening the glyph edge. */
+.scene.play-intro .motion-gold {
+  /* One crisp dark offset plus a restrained luminous edge. Avoid stacked
+     long-offset shadows: they draw false tails beneath commas. */
+  filter:drop-shadow(2px 3px 1px rgba(16,9,3,.94))
+         drop-shadow(0 0 4px rgba(255,242,184,.48)) !important;
+}
+.scene.play-intro .motion-gold,
+.scene.play-intro .motion-gold .sup-dollar,
+.scene.play-intro .motion-gold .sup-cents,
+.scene.play-intro .motion-gold .amount-plus {
+  -webkit-text-stroke:.45px rgba(59,27,0,.75);
+}
+
+@keyframes wtvfc-casino-gold {
+  from {background-position:125% 0,0 0;}
+  to   {background-position:-60% 0,0 0;}
+}
+@media(prefers-reduced-motion:reduce){
+  .scene.play-intro .motion-gold,
+  .scene.play-intro .motion-gold .sup-dollar,
+  .scene.play-intro .motion-gold .sup-cents,
+  .scene.play-intro .motion-gold .amount-plus {animation:none!important;background-position:45% 0,0 0!important;}
+}
+
+/* v4.30: non-price copy on the metallic-gold screens shifts from pure
+   white to a warm near-white gold that better matches the environment. */
+.scene.jackpot .content.serif .title,
+.scene.jackpot .content.serif .count,
+.scene.games .content.serif .label,
+.scene.games .content.serif .note,
+.scene.earlybird .content.serif .title,
+.scene.earlybird .content.serif .label,
+.scene.promo .content.serif .date,
+.scene.promo .content.serif .title,
+.scene.promo .content.serif .note { color:#fff1c6 !important; }
+
+/* v4.30: crisp dimensional shadows for WHITE non-price copy.
+   No filter: Jackpot Slam/Rise & Settle entrance animations stay intact.
+   Welcome, Kitchen, and metallic price nodes are not targeted. */
+.scene.jackpot .content.serif .title,
+.scene.jackpot .content.serif .count,
+.scene.games .content.serif .label,
+.scene.games .content.serif .note,
+.scene.earlybird .content.serif .title,
+.scene.earlybird .content.serif .label,
+.scene.promo .content.serif .date,
+.scene.promo .content.serif .title,
+.scene.promo .content.serif .note {
+  text-shadow:
+    3px 4px 0 rgba(14, 8, 4, .96),
+    6px 8px 5px rgba(0, 0, 0, .78),
+    0 14px 22px rgba(0, 0, 0, .46) !important;
+}
+/* v4.30: kitchen copy gets the same dimensional dark-shadow treatment for depth. */
+.scene.kitchen .content.serif .headline,
+.scene.kitchen .content.serif .dish-title,
+.scene.kitchen .content.serif .dish-line,
+.scene.kitchen .content.serif .money,
+.scene.kitchen .content.serif .price-note {
+  text-shadow:
+    3px 4px 0 rgba(14, 8, 4, .96),
+    6px 8px 5px rgba(0, 0, 0, .78),
+    0 14px 22px rgba(0, 0, 0, .46) !important;
+}
+</style>
+</head>
+<body>
+<div class="viewport"><div id="frame" class="frame"><div id="stage" class="stage">
+<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.81" type="video/mp4"></video>
+<section class="scene welcome active" data-scene="welcome">
+  <div class="scene-bg"></div><div class="welcome-border" aria-hidden="true"></div><div class="content">
+    <div class="welcome-company" aria-label="Washington Township Volunteer Fire Company"><span class="company-main">WASHINGTON TOWNSHIP</span><span class="company-sub">VOLUNTEER FIRE COMPANY</span></div>
+    <div class="welcome-message" id="welcomeGreeting">Join us for Monday Night Bingo!</div>
+    <div class="welcome-info">
+      <div class="welcome-date" id="welcomeDateTop"></div>
+      <span class="welcome-bullet" aria-hidden="true">•</span>
+      <div class="welcome-clock" id="clockTime">--<span class="clock-colon">:</span>--</div>
+    </div>
+    <div class="weather-wrap">
+      <div class="weather-head">
+        <div class="weather-title"><span id="forecastTitle">TONIGHT'S FORECAST</span> <span>• <span id="forecastLocation">Belle Vernon area</span> • <span id="forecastWindow">Next 4 hours</span></span></div>
+        <div class="weather-updated" id="weatherUpdated">Weather loading…</div>
+      </div>
+      <div class="forecast-row" id="forecastRow"></div>
+    </div>
+    <div id="weatherStatus" class="screen-reader-status" aria-live="polite"></div>
+  </div>
+</section>
+<section class="scene jackpot" data-scene="jackpot">
+  <div class="scene-bg"></div>
+  <div class="content serif center-stack">
+    <h1 class="title motion-slam" id="jackpotTitle">This Week's Jackpot!</h1>
+    <div class="money amount motion-gold" id="jackpotPrize">$1,350</div>
+    <div class="count" id="jackpotNums">in 51 numbers</div>
+  </div>
+</section>
+<section class="scene games" data-scene="games">
+  <div class="scene-bg"></div>
+  <div class="content serif">
+    <h1 class="weekly-screen-title motion-slam" id="gamesWeeklyTitle">This Week at Monday Night Bingo!</h1>
+    <div class="box bank tint-box"><div class="label single motion-slam" id="bankName">Breakin' Your Bank</div><div class="money amount bankamt motion-gold" id="bankPrize"></div><div class="note" id="bankEnvelopes">Only 10 envelopes left!</div></div>
+    <div class="box quickie tint-box"><div class="label single motion-slam" id="quickieName">Quickie</div><div class="money amount quickieamt motion-gold" id="quickiePrize"></div><div class="note small" id="quickieNums">in 60 numbers</div></div>
+    <div class="box all tint-box"><div class="label single motion-slam" id="allNighterName">All Nighter</div><div class="money amount allamt motion-gold" id="allNighterPrize"></div><div class="note small" id="allNighterNums">in 17 numbers</div></div>
+    <div class="box station tint-box"><div class="label single motion-slam" id="stationName">Station Bonus</div><div class="money amount stationamt motion-gold" id="stationBonusPrize"></div></div>
+  </div>
+</section>
+<section class="scene earlybird" data-scene="earlybird">
+  <div class="scene-bg"></div>
+  <div class="content serif">
+    <h1 class="weekly-screen-title motion-slam" id="earlybirdWeeklyTitle">This Week at Monday Night Bingo!</h1>
+    <div class="card left tint-box"><div class="label motion-slam" id="earlyGame4Label">Game 4</div><div class="money amount motion-gold" id="earlyGame4Prize"></div></div>
+    <div class="card right tint-box"><div class="label motion-slam" id="earlyGame5Label">Game 5</div><div class="money amount motion-gold" id="earlyGame5Prize"></div></div>
+    <div class="card red tint-box"><div class="label motion-slam" id="earlyRedLabel">Red Ball</div><div class="money amount motion-gold" id="earlyRedPrize"></div></div>
+    <div class="card white tint-box"><div class="label motion-slam" id="earlyWhiteLabel">White Ball</div><div class="money amount motion-gold" id="earlyWhitePrize"></div></div>
+  </div>
+</section>
+<section class="scene kitchen two-offer-one-image" data-scene="kitchen">
+  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.81" type="video/mp4"></video></div>
+  <div class="content serif">
+    <div class="frame-box" aria-hidden="true"></div>
+    <div class="headline-wrap"><h1 class="headline" id="kitchenTitle">This Week's Kitchen Special</h1><div class="headline-line"></div></div>
+    <div class="menu-layout">
+      <div class="offer primary">
+        <div class="food-spot" aria-hidden="true"><img src="chef_salad_with_fountain_drink.png?site=v4.81" alt=""></div>
+        <div class="dish-wrap">
+          <h2 class="dish-title" id="kitchenSpecial1Title">Chef Salad</h2>
+          <p class="dish-line" id="kitchenSpecial1Line1">with a fountain drink</p>
+          <p class="dish-line" id="kitchenSpecial1Line2"></p>
+        </div>
+        <div class="price-card tint-box"><div class="money price" id="kitchenSpecial1Price"></div></div>
+      </div>
+      <div class="offer-divider"></div>
+      <div class="offer secondary">
+        <div class="food-spot" aria-hidden="true"></div>
+        <div class="dish-wrap">
+          <h2 class="dish-title" id="kitchenSpecial2Title">Garden Salad</h2>
+          <p class="dish-line" id="kitchenSpecial2Line1">with a fountain drink</p>
+          <p class="dish-line" id="kitchenSpecial2Line2"></p>
+        </div>
+        <div class="price-card tint-box"><div class="money price" id="kitchenSpecial2Price"></div></div>
+      </div>
+    </div>
+    <div class="bottom-line"></div>
+    <div class="disclaimer" id="kitchenDisclaimer">*Picture for illustrative purposes only. Actual food items may vary.</div>
+  </div>
+</section>
+
+<section class="scene poster-screen" data-scene="poster1">
+  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.81" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
+</section>
+<section class="scene poster-screen" data-scene="poster9">
+  <div class="scene-bg"><img src="february-2027-jackpot-screen.webp?site=v4.81" alt="Additional $5,000 bingo jackpot on Monday, February 15, 2027; collect free game vouchers starting December 14, 2026"></div>
+</section>
+<section class="scene poster-screen" data-scene="poster6">
+  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.81" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
+</section>
+<section class="scene poster-screen" data-scene="poster3">
+  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.81" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
+</section>
+<section class="scene poster-screen" data-scene="poster4">
+  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.81" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
+</section>
+</div></div></div>
+<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.81">v4.81</button>
+<div class="controls" id="kioskControls" hidden>
+  <button id="prev" type="button">◀ Previous</button>
+  <button id="next" type="button">▶ Next</button>
+  <button id="fullscreen" type="button">⛶ Full screen</button>
+  <button id="settings" type="button">⚙ Settings</button>
+</div>
+<aside id="panel" class="panel">
+  <h2>WTVFC Digital Signage · v4.81</h2>
+  <p>Kitchen Special with one featured food image and two separately priced options, both editable through Google Sheets.</p>
+  <h3>Google Sheets — Remote Updates</h3>
+  <p>The public, read-only Google Sheets endpoint is preconfigured for every device. Existing manually saved settings still work. The spreadsheet remains editable only by authorized editors.</p>
+  <label for="sheetEndpoint">Public Apps Script URL (already configured)</label><input id="sheetEndpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+  <label for="contentMode">Content source</label>
+  <select id="contentMode" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="remote">Google Sheets (automatic)</option><option value="local">Local Settings only</option></select>
+  <p id="sheetStatus" role="status">Remote connection not configured.</p>
+  <div class="row-buttons"><button id="sheetSync" type="button">↻ Update Now</button></div>
+  <h3>Website — Automatic Version Updates</h3>
+  <p>The sign checks the published GitHub Pages site every 30 seconds and installs a newer version at the next slide change. This works separately from the Google Sheets content refresh.</p>
+  <p id="websiteUpdateStatus" role="status">Website updater initializing…</p>
+  <div class="row-buttons"><button id="checkWebsiteUpdate" type="button">↻ Check Website Update Now</button></div>
+  <h3>Screen Timing (seconds)</h3>
+  <div class="grid2">
+    <div><label for="welcomeSeconds">Welcome</label><input id="welcomeSeconds" type="number" min="4" max="120"></div>
+    <div><label for="jackpotSeconds">This Week's Jackpot!</label><input id="jackpotSeconds" type="number" min="4" max="120"></div>
+    <div><label for="gamesSeconds">Tonight Games</label><input id="gamesSeconds" type="number" min="4" max="120"></div>
+    <div><label for="earlybirdSeconds">Early Bird</label><input id="earlybirdSeconds" type="number" min="4" max="120"></div>
+    <div><label for="kitchenSeconds">Kitchen</label><input id="kitchenSeconds" type="number" min="4" max="120"></div>
+  </div>
+  <h3>Welcome</h3>
+  <p>The Welcome date updates automatically from the Mac’s system date. The headline is day/time aware: Monday from 5:00 PM through 11:59 PM shows "Welcome to Monday Night Bingo!" All other days and times show "Join us for Monday Night Bingo!"</p>
+  <h3>This Week's Jackpot!</h3>
+  <div class="grid2"><div><label for="jackpot">Amount</label><input id="jackpot"></div><div><label for="jackpotCount">Numbers text</label><input id="jackpotCount"></div></div>
+  <h3>Tonight Games</h3>
+  <div class="grid2">
+    <div><label for="bank">Breakin' Your Bank</label><input id="bank"></div>
+    <div><label for="envelopes">Envelopes text</label><input id="envelopes"></div>
+    <div><label for="quickie">Quickie</label><input id="quickie"></div>
+    <div><label for="quickieCount">Quickie numbers</label><input id="quickieCount"></div>
+    <div><label for="allNighter">All Nighter</label><input id="allNighter"></div>
+    <div><label for="allNighterCount">All Nighter numbers</label><input id="allNighterCount"></div>
+    <div><label for="stationBonus">Station Bonus</label><input id="stationBonus"></div>
+    <div></div>
+  </div>
+  <h3>Early Bird</h3>
+  <div class="grid2"><div><label for="earlyGame4LabelInput">Game 4 label</label><input id="earlyGame4LabelInput"></div><div><label for="earlyGame4">Game 4 amount</label><input id="earlyGame4"></div><div><label for="earlyGame5LabelInput">Game 5 label</label><input id="earlyGame5LabelInput"></div><div><label for="earlyGame5">Game 5 amount</label><input id="earlyGame5"></div><div><label for="earlyRedLabelInput">Red Ball label</label><input id="earlyRedLabelInput"></div><div><label for="earlyRed">Red Ball amount</label><input id="earlyRed"></div><div><label for="earlyWhiteLabelInput">White Ball label</label><input id="earlyWhiteLabelInput"></div><div><label for="earlyWhite">White Ball amount</label><input id="earlyWhite"></div></div>
+  <h3>Kitchen Special</h3>
+  <p>One featured food image, with a second text-and-price menu option when populated in Google Sheets.</p>
+  <div class="grid2"><div><label for="kitchenSpecial1TitleInput">First special name</label><input id="kitchenSpecial1TitleInput"></div><div><label for="kitchenSpecial1PriceInput">First price</label><input id="kitchenSpecial1PriceInput"></div></div>
+  <label for="kitchenSpecial1Line1Input">First description line 1</label><input id="kitchenSpecial1Line1Input">
+  <label for="kitchenSpecial1Line2Input">First description line 2</label><input id="kitchenSpecial1Line2Input">
+  <div class="grid2"><div><label for="kitchenSpecial2TitleInput">Second special name</label><input id="kitchenSpecial2TitleInput"></div><div><label for="kitchenSpecial2PriceInput">Second price</label><input id="kitchenSpecial2PriceInput"></div></div>
+  <label for="kitchenSpecial2Line1Input">Second description line 1</label><input id="kitchenSpecial2Line1Input">
+  <label for="kitchenSpecial2Line2Input">Second description line 2</label><input id="kitchenSpecial2Line2Input">
+
+  <h3>Optional Static Screens</h3>
+  <p>These four static screens appear after Kitchen. Each defaults to 15 seconds, with its own duration and on/off control. When Google Sheets mode is active, the central sheet controls these values.</p>
+  <div class="grid2">
+    <div><label for="poster1Enabled">Gift Certificates screen</label><select id="poster1Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+    <div><label for="poster1Seconds">Gift Certificates duration (seconds)</label><input id="poster1Seconds" type="number" min="4" max="120" step="1"></div>
+    <div><label for="poster9Enabled">February 2027 $5,000 Jackpot screen</label><select id="poster9Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+    <div><label for="poster9Seconds">February Jackpot duration (seconds)</label><input id="poster9Seconds" type="number" min="4" max="120" step="1"></div>
+    <div><label for="poster6Enabled">Fayette City – Washington Township Lions Club screen</label><select id="poster6Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+    <div><label for="poster6Seconds">Lions Club duration (seconds)</label><input id="poster6Seconds" type="number" min="4" max="120" step="1"></div>
+    <div><label for="poster3Enabled">Facebook QR screen</label><select id="poster3Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+    <div><label for="poster3Seconds">Facebook QR duration (seconds)</label><input id="poster3Seconds" type="number" min="4" max="120" step="1"></div>
+    <div><label for="poster4Enabled">Guest Wi-Fi screen</label><select id="poster4Enabled" style="width:100%;padding:10px;background:#1d2940;color:white;border:1px solid #60708f;border-radius:6px"><option value="true">Enabled</option><option value="false">Disabled</option></select></div>
+    <div><label for="poster4Seconds">Guest Wi-Fi duration (seconds)</label><input id="poster4Seconds" type="number" min="4" max="120" step="1"></div>
+  </div>
+  <div class="row-buttons"><button id="save">Save & Apply</button><button id="reset">Reset Demo</button><button id="close">Close</button></div>
+</aside>
+<script>
+(function(){
+  var defaults={
+    welcomeSeconds:'12', jackpotSeconds:'8', gamesSeconds:'10', earlybirdSeconds:'8', kitchenSeconds:'10', poster1Seconds:'15', poster3Seconds:'15', poster4Seconds:'15', poster6Seconds:'15', poster9Seconds:'15', poster1Enabled:'true', poster3Enabled:'true', poster4Enabled:'true', poster6Enabled:'true', poster9Enabled:'true', 
+    jackpot:'$1,350', jackpotCount:'in 51 numbers',
+    bank:'$5,135+', envelopes:'Only 10 envelopes left!', quickie:'$1,973.50+', quickieCount:'in 60 numbers', allNighter:'$481+', allNighterCount:'in 17 numbers', stationBonus:'$1,000+',
+    earlyGame4LabelInput:'Game 4', earlyGame5LabelInput:'Game 5', earlyGame4:'$900', earlyGame5:'$1000', earlyRedLabelInput:'Red Ball', earlyRed:'$1,500', earlyWhiteLabelInput:'White Ball', earlyWhite:'$100+',
+    gamesWeeklyTitleInput:'This Week at Monday Night Bingo!', earlybirdWeeklyTitleInput:'This Week at Monday Night Bingo!',
+    mondayGreeting:'Welcome to Monday Night Bingo!', otherGreeting:'Join us for Monday Night Bingo!',
+    kitchenSpecial1TitleInput:'Chef Salad', kitchenSpecial1Line1Input:'with a fountain drink', kitchenSpecial1Line2Input:'', kitchenSpecial1PriceInput:'$10.00', kitchenSpecial2TitleInput:'Garden Salad', kitchenSpecial2Line1Input:'with a fountain drink', kitchenSpecial2Line2Input:'', kitchenSpecial2PriceInput:'$6.00'
+  };
+  var storeKey='wtvfc_signage_v48';
+  var remoteConfigKey='wtvfc_remote_v435';
+  var remoteCacheKey='wtvfc_remote_cache_v435';
+  // v4.67: The deployed read-only signage feed is public and shared by every visitor.
+  // No per-browser setup is necessary; explicit existing local overrides are retained.
+  var sharedSheetEndpoint='https://script.google.com/macros/s/AKfycbza4nkEmTuZJzD-Z4GJuFKIDRPnXfkCI3CQXDUwgu2wIXuqTcpnXhI5RP5tNRNNhJSG/exec';
+  var remoteConfig={endpoint:sharedSheetEndpoint,mode:'remote'};
+  var remoteCache=null;
+  try{remoteConfig=Object.assign(remoteConfig,JSON.parse(localStorage.getItem(remoteConfigKey)||'null')||{});remoteCache=JSON.parse(localStorage.getItem(remoteCacheKey)||'null');}catch(e){}
+  // Prior versions saved an empty URL on new browsers. Recover to the shared feed.
+  if(!remoteConfig.endpoint || !String(remoteConfig.endpoint).trim()) remoteConfig.endpoint=sharedSheetEndpoint;
+  var legacyKeys=['wtvfc_signage_v41','wtvfc_signage_v40']; // Maintain production settings across the upgrade.
+  var data=Object.assign({},defaults);
+  try{
+    var saved=null;
+    saved=JSON.parse(localStorage.getItem(storeKey)||'null');
+    if(!saved){ for(var i=0;i<legacyKeys.length;i++){ var test=JSON.parse(localStorage.getItem(legacyKeys[i])||'null'); if(test){ saved=test; break; } } }
+    if(saved&&typeof saved==='object') {
+      // v4.41: migrate the former single-item kitchen screen to the new two-item weekly specials layout.
+      if(!saved.kitchenSpecial1TitleInput) {
+        saved=Object.assign({}, saved, {
+          kitchenSpecial1TitleInput: defaults.kitchenSpecial1TitleInput,
+          kitchenSpecial1Line1Input: defaults.kitchenSpecial1Line1Input,
+          kitchenSpecial1Line2Input: defaults.kitchenSpecial1Line2Input,
+          kitchenSpecial1PriceInput: defaults.kitchenSpecial1PriceInput,
+          kitchenSpecial1PriceNoteInput: defaults.kitchenSpecial1PriceNoteInput,
+          kitchenSpecial2TitleInput: defaults.kitchenSpecial2TitleInput,
+          kitchenSpecial2Line1Input: defaults.kitchenSpecial2Line1Input,
+          kitchenSpecial2Line2Input: defaults.kitchenSpecial2Line2Input,
+          kitchenSpecial2PriceInput: defaults.kitchenSpecial2PriceInput,
+          kitchenSpecial2PriceNoteInput: defaults.kitchenSpecial2PriceNoteInput
+        });
+      }
+      data=Object.assign(data,saved);
+    }
+  }catch(e){}
+  // Apply current week's new menu once per installation, while preserving all other saved settings.
+  // The remote spreadsheet will continue to override these with the same editable values.
+  try {
+    if(!localStorage.getItem('wtvfc_kitchen_initialized_v448')) {
+      ['kitchenSpecial1TitleInput','kitchenSpecial1Line1Input','kitchenSpecial1Line2Input',
+       'kitchenSpecial1PriceInput','kitchenSpecial2TitleInput','kitchenSpecial2Line1Input',
+       'kitchenSpecial2Line2Input','kitchenSpecial2PriceInput'].forEach(function(k){data[k]=defaults[k];});
+      data.kitchenTitle="This Week's Kitchen Special";
+      localStorage.setItem('wtvfc_kitchen_initialized_v448','1');
+    }
+  } catch(e){}
+  // v4.67: Existing installations can have a stale 4.45 kitchen tab cached.
+  // Discard only that tab's cached values on this one-time upgrade, preserving
+  // all other Google Sheets values, remote endpoint, and user preferences.
+  try {
+    if (!localStorage.getItem('wtvfc_kitchen_cache_migrated_v448')) {
+      if (remoteCache && remoteCache.tabs && remoteCache.tabs['Kitchen Special']) {
+        delete remoteCache.tabs['Kitchen Special'];
+        localStorage.setItem(remoteCacheKey, JSON.stringify(remoteCache));
+      }
+      localStorage.setItem('wtvfc_kitchen_cache_migrated_v448', '1');
+    }
+  } catch(e) {}
+  // v4.67: Upgrade the old kitchen heading in local storage without changing other settings.
+  if(data.kitchenTitle==='Kitchen Special'||!data.kitchenTitle) data.kitchenTitle="This Week's Kitchen Special";
+  // v4.67: Move the three existing optional screens from 10-second defaults to 15 seconds once.
+  // Preserve the user’s unrelated saved settings and Google Sheets endpoint.
+  try {
+    if(!localStorage.getItem('wtvfc_poster_timing_v455')){
+      ['poster1Seconds','poster3Seconds','poster4Seconds'].forEach(function(key){data[key]='15';});
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_poster_timing_v455','1');
+    }
+  }catch(e){}
+  // v4.67: Initialize the new optional Guest Wi-Fi screen without disturbing other saved settings.
+  try {
+    if(!localStorage.getItem('wtvfc_wifi_screen_initialized_v456')){
+      if(typeof data.poster4Seconds==='undefined' || data.poster4Seconds==='') data.poster4Seconds='15';
+      if(typeof data.poster4Enabled==='undefined' || data.poster4Enabled==='') data.poster4Enabled='true';
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_wifi_screen_initialized_v456','1');
+    }
+  }catch(e){}
+  // v4.67: Initialize Pierogies special once; preserve every other local setting.
+  try {
+    if(!localStorage.getItem('wtvfc_kitchen_initialized_v458')){
+      ['kitchenSpecial1TitleInput','kitchenSpecial1Line1Input','kitchenSpecial1Line2Input',
+       'kitchenSpecial1PriceInput','kitchenSpecial2TitleInput','kitchenSpecial2Line1Input',
+       'kitchenSpecial2Line2Input','kitchenSpecial2PriceInput'].forEach(function(k){ data[k]=defaults[k]; });
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_kitchen_initialized_v458','1');
+    }
+  } catch(e) {}
+  // v4.67: Set this week's kitchen special to a single-image chili cheese dog layout once, without changing other local settings.
+  // Google Sheets remains authoritative and refreshes these values automatically.
+  try {
+    if(!localStorage.getItem('wtvfc_kitchen_initialized_v466')) {
+      ['kitchenSpecial1TitleInput','kitchenSpecial1Line1Input','kitchenSpecial1Line2Input',
+       'kitchenSpecial1PriceInput','kitchenSpecial2TitleInput','kitchenSpecial2Line1Input',
+       'kitchenSpecial2Line2Input','kitchenSpecial2PriceInput'].forEach(function(k){ data[k]=defaults[k]; });
+      if(remoteCache && remoteCache.tabs && remoteCache.tabs['Kitchen Special']) {
+        delete remoteCache.tabs['Kitchen Special'];
+        localStorage.setItem(remoteCacheKey,JSON.stringify(remoteCache));
+      }
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_kitchen_initialized_v466','1');
+    }
+  } catch(e) {}
+  // v4.72: Add the Lions Club slide while preserving all other saved browser settings.
+  try {
+    if(!localStorage.getItem('wtvfc_lions_screen_initialized_v470')){
+      if(typeof data.poster6Seconds==='undefined' || data.poster6Seconds==='') data.poster6Seconds='15';
+      if(typeof data.poster6Enabled==='undefined' || data.poster6Enabled==='') data.poster6Enabled='true';
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_lions_screen_initialized_v470','1');
+    }
+  }catch(e){}
+  // v4.76: Initialize the February 2027 jackpot poster on existing kiosks.
+  try {
+    if(!localStorage.getItem('wtvfc_february_jackpot_initialized_v476')){
+      if(typeof data.poster9Seconds==='undefined' || data.poster9Seconds==='') data.poster9Seconds='15';
+      if(typeof data.poster9Enabled==='undefined' || data.poster9Enabled==='') data.poster9Enabled='true';
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_february_jackpot_initialized_v476','1');
+    }
+  }catch(e){}
+  // v4.79: Refresh this week's kitchen dish on existing kiosks without changing unrelated settings.
+  try {
+    if(!localStorage.getItem('wtvfc_kitchen_initialized_v477')){
+      ['kitchenSpecial1TitleInput','kitchenSpecial1Line1Input','kitchenSpecial1Line2Input',
+       'kitchenSpecial1PriceInput','kitchenSpecial2TitleInput','kitchenSpecial2Line1Input',
+       'kitchenSpecial2Line2Input','kitchenSpecial2PriceInput'].forEach(function(k){data[k]=defaults[k];});
+      if(remoteCache && remoteCache.tabs && remoteCache.tabs['Kitchen Special']){
+        delete remoteCache.tabs['Kitchen Special'];
+        localStorage.setItem(remoteCacheKey,JSON.stringify(remoteCache));
+      }
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_kitchen_initialized_v477','1');
+    }
+  }catch(e){}
+  // v4.79: Update only this week's kitchen content on existing devices, preserving unrelated settings.
+  try {
+    if(!localStorage.getItem('wtvfc_kitchen_initialized_v479')){
+      ['kitchenSpecial1TitleInput','kitchenSpecial1Line1Input','kitchenSpecial1Line2Input',
+       'kitchenSpecial1PriceInput','kitchenSpecial2TitleInput','kitchenSpecial2Line1Input',
+       'kitchenSpecial2Line2Input','kitchenSpecial2PriceInput'].forEach(function(k){data[k]=defaults[k];});
+      if(remoteCache && remoteCache.tabs && remoteCache.tabs['Kitchen Special']){
+        delete remoteCache.tabs['Kitchen Special'];
+        localStorage.setItem(remoteCacheKey,JSON.stringify(remoteCache));
+      }
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_kitchen_initialized_v479','1');
+    }
+  }catch(e){}
+  // v4.80: Restore the full two-price Kitchen Special structure while preserving other kiosk preferences.
+  try {
+    if(!localStorage.getItem('wtvfc_kitchen_two_prices_v480')) {
+      ['kitchenSpecial1TitleInput','kitchenSpecial1Line1Input','kitchenSpecial1Line2Input',
+       'kitchenSpecial1PriceInput','kitchenSpecial2TitleInput','kitchenSpecial2Line1Input',
+       'kitchenSpecial2Line2Input','kitchenSpecial2PriceInput'].forEach(function(k){data[k]=defaults[k];});
+      if(remoteCache && remoteCache.tabs && remoteCache.tabs['Kitchen Special']) {
+        delete remoteCache.tabs['Kitchen Special'];
+        localStorage.setItem(remoteCacheKey,JSON.stringify(remoteCache));
+      }
+      localStorage.setItem(storeKey,JSON.stringify(data));
+      localStorage.setItem('wtvfc_kitchen_two_prices_v480','1');
+    }
+  }catch(e){}
+  var sceneOrder=['welcome','jackpot','games','earlybird','kitchen','poster1','poster9','poster6','poster3','poster4'];
+  var durationMap={welcome:'welcomeSeconds', jackpot:'jackpotSeconds', games:'gamesSeconds', earlybird:'earlybirdSeconds', kitchen:'kitchenSeconds', poster1:'poster1Seconds', poster9:'poster9Seconds', poster6:'poster6Seconds', poster3:'poster3Seconds', poster4:'poster4Seconds'};
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var currentIndex=0,timer=null,paused=false;
+  var panel=document.getElementById('panel');
+  var videos={ kitchen:document.getElementById('kitchenVideo') };
+  var goldVideo=document.getElementById('goldSequenceVideo');
+  goldVideo.muted=true; goldVideo.playsInline=true; goldVideo.loop=true;
+  var goldIsActive=false;
+  Object.keys(videos).forEach(function(k){videos[k].loop=false; videos[k].muted=true; videos[k].playsInline=true;});
+  function el(id){return document.getElementById(id)}
+  function isTruthy(value){return String(value).toLowerCase()!=='false' && String(value)!=='0' && String(value).trim()!=='';}
+  function isSceneEnabled(sceneName){ if(sceneName==='poster1') return isTruthy(data.poster1Enabled); if(sceneName==='poster9') return isTruthy(data.poster9Enabled); if(sceneName==='poster6') return isTruthy(data.poster6Enabled); if(sceneName==='poster3') return isTruthy(data.poster3Enabled); if(sceneName==='poster4') return isTruthy(data.poster4Enabled); return true; }
+  function findEnabledIndex(startIndex, step){ var len=sceneOrder.length; var idx=((startIndex%len)+len)%len; step=step<0?-1:1; for(var c=0;c<len;c++){ if(isSceneEnabled(sceneOrder[idx])) return idx; idx=(idx+step+len)%len; } return ((startIndex%len)+len)%len; }
+  function currentWelcomeGreeting(now){ return (now.getDay()===1 && now.getHours()>=17) ? (data.mondayGreeting||'Welcome to Monday Night Bingo!') : (data.otherGreeting||'Join us for Monday Night Bingo!'); }
+  // v4.67: Option 1 single-line illuminated headline. Each letter animates once per entry.
+  function prepareWelcomeNeon(){
+    var greet=el('welcomeGreeting'), message=greet.textContent.trim();
+    greet.textContent='';
+    var line=document.createElement('span');line.className='welcome-line';
+    Array.from(message).forEach(function(ch,i){
+      var letter=document.createElement('span');letter.className='neon-letter';
+      letter.style.setProperty('--i',String(i));
+      letter.textContent=ch===' '?'\u00a0':ch;
+      line.appendChild(letter);
+    });
+    greet.appendChild(line);
+  }
+  // Keep the plain-text greeting separately: the animated letter spans contain
+  // nonbreaking spaces, so comparing element.textContent against normal spaces
+  // would falsely report a change every second and restart the neon effect.
+  var displayedWelcomeGreeting=el('welcomeGreeting').textContent;
+  prepareWelcomeNeon();
+  function updateWelcomeGreeting(now){
+    var nextGreeting=currentWelcomeGreeting(now);
+    if(nextGreeting===displayedWelcomeGreeting)return;
+    displayedWelcomeGreeting=nextGreeting;
+    el('welcomeGreeting').textContent=nextGreeting;
+    prepareWelcomeNeon();
+    fitWelcomeText();
+  }
+  /* Fit greeting and clock by natural text width. Never stretch glyphs. */
+  function fitWelcomeText(){
+    var greet=el('welcomeGreeting'),info=document.querySelector('.welcome-info');
+    if(!greet||!info)return;
+    var line=greet.querySelector('.welcome-line');
+    greet.style.fontSize='108px';
+    if(line){
+      var measured=line.getBoundingClientRect().width;
+      var target=greet.clientWidth-12;
+      if(measured>target)greet.style.fontSize=(108*target/measured).toFixed(2)+'px';
+    }
+    info.style.fontSize='60px';
+    var children=[].slice.call(info.children);
+    var widths=children.reduce(function(sum,node){return sum+node.getBoundingClientRect().width;},0);
+    var gap=parseFloat(getComputedStyle(info).columnGap)||35;
+    var allowed=info.clientWidth-100;
+    if(widths+gap*(children.length-1)>allowed){
+      info.style.fontSize=(60*allowed/(widths+gap*(children.length-1))).toFixed(2)+'px';
+    }
+  }
+  function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080),f=el('frame'); f.style.width=(1920*s)+'px'; f.style.height=(1080*s)+'px'; el('stage').style.transform='scale('+s+')'; fitWelcomeText();}
+  window.addEventListener('resize',fit); fit();
+  // Reflect the kiosk computer's local calendar date in the existing visual format.
+  var displayedDateKey='';
+  function updateWelcomeDate(now){
+    var key=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+    if(key===displayedDateKey) return;
+    displayedDateKey=key;
+    setText('welcomeDateTop', now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}));
+    fitWelcomeText(); // Preserve proportional fit when weekday/month length changes.
+  }
+  function moneyHTML(raw, withPlus){
+    raw=String(raw||'').trim();
+    var plus='';
+    if(raw.endsWith('+')){ plus='<span class="amount-plus">+</span>'; raw=raw.slice(0,-1); }
+    var hasDollar=raw.startsWith('$');
+    if(hasDollar) raw=raw.slice(1);
+    var whole=raw, cents='';
+    if(raw.indexOf('.')>-1){ var parts=raw.split('.'); whole=parts[0]; cents=parts[1]; }
+    var out='';
+    if(hasDollar) out+='<span class="sup-dollar">$</span>';
+    out+=whole;
+    if(cents) out+='<span class="sup-cents">.'+cents+'</span>';
+    if(plus) out+=plus;
+    return out;
+  }
+  function setHtml(id, html){ var node=el(id); if(node) node.innerHTML=html; }
+  function setText(id, value){ var node=el(id); if(node) node.textContent=value; }
+  function syncKitchenLayout(){
+    var kitchenScene=document.querySelector('.scene.kitchen');
+    if(!kitchenScene)return;
+    var hasSecondary=Boolean(String(data.kitchenSpecial2TitleInput||'').trim()||String(data.kitchenSpecial2Line1Input||'').trim()||String(data.kitchenSpecial2Line2Input||'').trim()||String(data.kitchenSpecial2PriceInput||'').trim());
+    kitchenScene.classList.toggle('single-offer',!hasSecondary);
+    kitchenScene.classList.toggle('two-offer-one-image',hasSecondary);
+  }
+  function apply(){
+    // Jackpot headline is fixed for v4.67. The sheet is updated to match.
+    data.jackpotTitle="This Week's Jackpot!";
+    setText('jackpotTitle', data.jackpotTitle||'Tonight\'s Jackpot');
+    setText('gamesWeeklyTitle',data.gamesWeeklyTitleInput);
+    setText('earlybirdWeeklyTitle',data.earlybirdWeeklyTitleInput);
+    setText('kitchenTitle', data.kitchenTitle||"This Week's Kitchen Special");
+    setText('kitchenDisclaimer', data.kitchenDisclaimer||'*Picture for illustrative purposes only. Actual food items may vary.');
+    setText('bankName',data.bankName||'Breakin\' Your Bank');
+    setText('quickieName',data.quickieName||'Quickie');
+    setText('allNighterName',data.allNighterName||'All Nighter');
+    setText('stationName',data.stationName||'Station Bonus');
+    setText('forecastTitle',data.forecastTitle||'TONIGHT\'S FORECAST');
+    setText('forecastLocation',data.forecastLocation||'Belle Vernon area');
+    setText('forecastWindow',data.forecastWindow||'Next 4 hours');
+    updateWelcomeGreeting(new Date());
+    var poster1Scene=document.querySelector('.scene[data-scene="poster1"]'); if(poster1Scene) poster1Scene.style.display=isSceneEnabled('poster1')?'block':'none';
+    var poster9Scene=document.querySelector('.scene[data-scene="poster9"]'); if(poster9Scene) poster9Scene.style.display=isSceneEnabled('poster9')?'block':'none';
+    var poster6Scene=document.querySelector('.scene[data-scene="poster6"]'); if(poster6Scene) poster6Scene.style.display=isSceneEnabled('poster6')?'block':'none';
+    var poster3Scene=document.querySelector('.scene[data-scene="poster3"]'); if(poster3Scene) poster3Scene.style.display=isSceneEnabled('poster3')?'block':'none';
+    var poster4Scene=document.querySelector('.scene[data-scene="poster4"]'); if(poster4Scene) poster4Scene.style.display=isSceneEnabled('poster4')?'block':'none';
+    setHtml('jackpotPrize', moneyHTML(data.jackpot));
+    setText('jackpotNums', data.jackpotCount);
+    setHtml('bankPrize', moneyHTML(data.bank)); setText('bankEnvelopes', data.envelopes);
+    setHtml('quickiePrize', moneyHTML(data.quickie)); setText('quickieNums', data.quickieCount);
+    setHtml('allNighterPrize', moneyHTML(data.allNighter)); setText('allNighterNums', data.allNighterCount);
+    setHtml('stationBonusPrize', moneyHTML(data.stationBonus));
+    setText('earlyGame4Label', data.earlyGame4LabelInput); setText('earlyGame5Label', data.earlyGame5LabelInput);
+    setHtml('earlyGame4Prize', moneyHTML(data.earlyGame4)); setHtml('earlyGame5Prize', moneyHTML(data.earlyGame5));
+    setText('earlyRedLabel', data.earlyRedLabelInput); setHtml('earlyRedPrize', moneyHTML(data.earlyRed));
+    setText('earlyWhiteLabel', data.earlyWhiteLabelInput); setHtml('earlyWhitePrize', moneyHTML(data.earlyWhite));
+    setText('kitchenSpecial1Title',data.kitchenSpecial1TitleInput);
+    setText('kitchenSpecial1Line1',data.kitchenSpecial1Line1Input);
+    setText('kitchenSpecial1Line2',data.kitchenSpecial1Line2Input);
+    setHtml('kitchenSpecial1Price',moneyHTML(data.kitchenSpecial1PriceInput));
+    setText('kitchenSpecial2Title',data.kitchenSpecial2TitleInput);
+    setText('kitchenSpecial2Line1',data.kitchenSpecial2Line1Input);
+    setText('kitchenSpecial2Line2',data.kitchenSpecial2Line2Input);
+    setHtml('kitchenSpecial2Price',moneyHTML(data.kitchenSpecial2PriceInput));
+    syncKitchenLayout();
+    Object.keys(defaults).forEach(function(k){ if(el(k)) el(k).value=data[k]; });
+  }
+  var fieldMap={
+    'Welcome':{greeting:'welcomeGreeting',greeting_monday:'mondayGreeting',greeting_other:'otherGreeting',weather_title:'forecastTitle',weather_location:'forecastLocation',weather_window:'forecastWindow'},
+    'Jackpot':{title:'jackpotTitle',amount:'jackpot',numbers:'jackpotCount'},
+    'Game Prizes':{weekly_heading:'gamesWeeklyTitleInput',bank_name:'bankName',bank_amount:'bank',bank_note:'envelopes',quickie_name:'quickieName',quickie_amount:'quickie',quickie_numbers:'quickieCount',all_nighter_name:'allNighterName',all_nighter_amount:'allNighter',all_nighter_numbers:'allNighterCount',station_name:'stationName',station_amount:'stationBonus'},
+    'Early Birds':{weekly_heading:'earlybirdWeeklyTitleInput',game4_name:'earlyGame4LabelInput',game4_amount:'earlyGame4',game5_name:'earlyGame5LabelInput',game5_amount:'earlyGame5',red_ball_name:'earlyRedLabelInput',red_ball_amount:'earlyRed',white_ball_name:'earlyWhiteLabelInput',white_ball_amount:'earlyWhite'},
+    'Kitchen Special':{title:'kitchenTitle',dish:'kitchenSpecial1TitleInput',description_1:'kitchenSpecial1Line1Input',description_2:'kitchenSpecial1Line2Input',price:'kitchenSpecial1PriceInput',second_dish:'kitchenSpecial2TitleInput',second_description_1:'kitchenSpecial2Line1Input',second_description_2:'kitchenSpecial2Line2Input',second_price:'kitchenSpecial2PriceInput',disclaimer:'kitchenDisclaimer'},
+    'General Settings':{welcome_seconds:'welcomeSeconds',jackpot_seconds:'jackpotSeconds',games_seconds:'gamesSeconds',earlybird_seconds:'earlybirdSeconds',kitchen_seconds:'kitchenSeconds',gift_certificates_seconds:'poster1Seconds',gift_certificates_enabled:'poster1Enabled',february_jackpot_seconds:'poster9Seconds',february_jackpot_enabled:'poster9Enabled',lions_club_seconds:'poster6Seconds',lions_club_enabled:'poster6Enabled',facebook_qr_seconds:'poster3Seconds',facebook_qr_enabled:'poster3Enabled',guest_wifi_seconds:'poster4Seconds',guest_wifi_enabled:'poster4Enabled'}
+  };
+  var remotePending=false,remoteLastCheck=0,remoteTimer=null,remoteScheduled=null;
+  function remoteStatus(msg){if(el('sheetStatus'))el('sheetStatus').textContent=msg;}
+  function remoteValues(payload){
+    if(!payload||!payload.tabs||typeof payload.tabs!=='object')throw new Error('Invalid spreadsheet response');
+    if(String(payload.tabs['General Settings']?.remote_enabled||'TRUE').toLowerCase()==='false')return null;
+    var changes={};
+    Object.keys(fieldMap).forEach(function(tab){var src=payload.tabs[tab]||{};Object.keys(fieldMap[tab]).forEach(function(key){
+      if(Object.prototype.hasOwnProperty.call(src,key)&&src[key]!==null){var value=String(src[key]);if(value.length>400) value=value.slice(0,400);changes[fieldMap[tab][key]]=value;}
+    });});
+    var interval=Number(payload.tabs['General Settings']?.refresh_seconds);if(Number.isFinite(interval))remoteInterval=Math.max(15,Math.min(3600,interval));
+    return changes;
+  }
+  var remoteInterval=30;
+  function applyRemoteCache(){
+    if(remoteConfig.mode!=='remote'||!remoteCache)return;
+    try{var overlay=remoteValues(remoteCache);if(overlay){data=Object.assign({},data,overlay);apply();}}catch(e){}
+  }
+  function scheduleRemote(){clearTimeout(remoteScheduled);remoteScheduled=setTimeout(function(){refreshRemote();},remoteInterval*1000);}
+  function refreshRemote(force){
+    if(remoteConfig.mode!=='remote'||!remoteConfig.endpoint){remoteStatus(remoteConfig.mode==='local'?'Local settings mode — remote updates paused.':'Paste an Apps Script /exec URL and Save & Apply.');return;}
+    if(remotePending)return;
+    var endpoint=remoteConfig.endpoint.trim();
+    if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(endpoint)){remoteStatus('Invalid Apps Script /exec URL.');return;}
+    remotePending=true; remoteStatus('Checking Google Sheets…');
+    var id='wtvfcSheetReply_'+Date.now(),script=document.createElement('script'),done=false;
+    var timeout=setTimeout(function(){finish(new Error('Timeout'));},12000);
+    function finish(err,payload){if(done)return;done=true;clearTimeout(timeout);script.remove();try{delete window[id];}catch(e){}remotePending=false;
+      if(err){remoteStatus('Offline / unavailable — using last saved values ('+err.message+').');scheduleRemote();return;}
+      try{var values=remoteValues(payload);if(values){remoteCache=payload;try{localStorage.setItem(remoteCacheKey,JSON.stringify(payload));}catch(e){}data=Object.assign({},data,values);apply();if(!panel.classList.contains('open'))schedule();remoteStatus('Connected • Updated '+new Date().toLocaleTimeString());}else remoteStatus('Remote changes disabled in spreadsheet.');}
+      catch(e){remoteStatus('Invalid response — using previous values.');}
+      scheduleRemote();
+    }
+    window[id]=function(payload){finish(null,payload)};
+    script.onerror=function(){finish(new Error('Connection error'));};
+    script.src=endpoint+(endpoint.indexOf('?')<0?'?':'&')+'callback='+encodeURIComponent(id)+'&_='+Date.now();
+    document.head.appendChild(script);
+  }
+  function saveRemoteConfig(){remoteConfig.endpoint=el('sheetEndpoint').value.trim()||sharedSheetEndpoint;remoteConfig.mode=el('contentMode').value;if(el('sheetEndpoint'))el('sheetEndpoint').value=remoteConfig.endpoint;try{localStorage.setItem(remoteConfigKey,JSON.stringify(remoteConfig));}catch(e){}}
+  function getDuration(sceneName){ var key=durationMap[sceneName]; return Math.max(4,Math.min(120,Number(data[key])||8)); }
+  function schedule(){ clearTimeout(timer); if(paused||panel.classList.contains('open')||document.hidden) return; timer=setTimeout(function(){show(currentIndex+1);}, getDuration(sceneOrder[currentIndex])*1000); }
+  /* v4.72: Check the published GitHub Pages index.html independently of
+     Google Sheets. If a newer version exists, reload on the next slide change;
+     a timeout handles players whose slide rotation has stopped. */
+  var runningSiteVersion='4.81';
+  var pendingSiteVersion='';
+  var checkingSiteVersion=false;
+  var pendingVersionTimer=null;
+  var lastVersionCheck='';
+  function websiteUpdateStatus(msg){var node=el('websiteUpdateStatus'); if(node)node.textContent=msg;}
+  function parseSiteVersion(raw){
+    return String(raw||'').split('.').map(function(part){return Number(part)||0;});
+  }
+  function isNewerSiteVersion(candidate,current){
+    var a=parseSiteVersion(candidate),b=parseSiteVersion(current);
+    for(var i=0;i<Math.max(a.length,b.length);i++){
+      if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0);
+    }
+    return false;
+  }
+  function findPublishedVersion(source){
+    var match=String(source||'').match(/<meta\s+name=["']wtvfc-build-version["']\s+content=["']([0-9.]+)["']/i)
+      ||String(source||'').match(/<title>WTVFC Digital Signage v([0-9.]+)<\/title>/i);
+    return match?match[1]:'';
+  }
+  function checkForSiteUpdate(){
+    if(location.protocol!=='https:'&&location.protocol!=='http:'){
+      websiteUpdateStatus('Auto-update requires the website to be opened over HTTP or HTTPS.');return;
+    }
+    if(checkingSiteVersion)return;
+    if(pendingSiteVersion){websiteUpdateStatus('v'+pendingSiteVersion+' detected — installing at next slide change.');return;}
+    checkingSiteVersion=true;
+    websiteUpdateStatus('Checking published website… (current v'+runningSiteVersion+')');
+    var controller=(typeof AbortController==='function')?new AbortController():null;
+    var timeout=controller?setTimeout(function(){controller.abort();},12000):null;
+    var checkUrl=new URL('index.html',location.href);
+    checkUrl.searchParams.set('wtvfc_check',String(Date.now()));
+    fetch(checkUrl.href,{
+      cache:'no-store',redirect:'follow',credentials:'same-origin',
+      signal:controller?controller.signal:undefined
+    }).then(function(reply){if(!reply.ok)throw Error('HTTP '+reply.status);return reply.text();})
+      .then(function(page){
+        var found=findPublishedVersion(page);
+        if(!found)throw new Error('No published version found in index.html');
+        lastVersionCheck=new Date().toLocaleTimeString();
+        if(isNewerSiteVersion(found,runningSiteVersion)){
+          pendingSiteVersion=found;
+          websiteUpdateStatus('New v'+found+' detected — installing at next slide change.');
+          clearTimeout(pendingVersionTimer);
+          pendingVersionTimer=setTimeout(function(){reloadNewSite();},45000);
+        }else{
+          websiteUpdateStatus('Current v'+runningSiteVersion+' • Published v'+found+' • Checked '+lastVersionCheck);
+        }
+      }).catch(function(err){
+        websiteUpdateStatus('Website update check failed: '+err.message+' • Retry in 30s');
+      }).finally(function(){checkingSiteVersion=false;if(timeout)clearTimeout(timeout);});
+  }
+  function reloadNewSite(){
+    if(!pendingSiteVersion)return false;
+    if(panel.classList.contains('open')){
+      websiteUpdateStatus('New v'+pendingSiteVersion+' ready — close Settings to install.');
+      return false;
+    }
+    clearTimeout(pendingVersionTimer);
+    var next=new URL(location.href);
+    next.searchParams.set('wtvfc_version',pendingSiteVersion);
+    next.searchParams.set('wtvfc_reload',String(Date.now()));
+    websiteUpdateStatus('Installing website v'+pendingSiteVersion+'…');
+    location.replace(next.href);
+    return true;
+  }
+  setInterval(checkForSiteUpdate,30000);
+  setTimeout(checkForSiteUpdate,5000);
+  el('checkWebsiteUpdate').addEventListener('click',function(){checkForSiteUpdate();});
+
+  function stopAllVideos(){ Object.keys(videos).forEach(function(k){ videos[k].pause(); }); }
+  function activateSceneVideo(sceneName){
+    var isGold=['jackpot','games','earlybird'].includes(sceneName);
+    stopAllVideos();
+    if(isGold){
+      if(!goldIsActive){ goldIsActive=true; try{goldVideo.currentTime=0;}catch(e){} goldVideo.playbackRate=1; }
+      var p=goldVideo.play(); if(p&&p.catch)p.catch(function(){});
+      return;
+    }
+    if(goldIsActive){goldVideo.pause();goldIsActive=false;}
+    var v=videos[sceneName]; if(!v) return;
+    var dur=getDuration(sceneName);
+    function go(){try{v.currentTime=0;}catch(e){} var vd=(v.duration&&isFinite(v.duration))?v.duration:dur; v.playbackRate=vd/dur; v.loop=false;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    if(v.readyState>=1&&v.duration)go(); else {v.addEventListener('loadedmetadata',go,{once:true});v.load();}
+  }
+  function show(n){ if(pendingSiteVersion && reloadNewSite())return; var len=sceneOrder.length; var normalized=((n%len)+len)%len; var step=1; if(currentIndex===0 && normalized===len-1) step=-1; else if(currentIndex===len-1 && normalized===0) step=1; else if(n<currentIndex) step=-1; currentIndex=findEnabledIndex(normalized, step); var activeName=sceneOrder[currentIndex]; scenes.forEach(function(sc){ var active=sc.getAttribute('data-scene')===activeName; sc.classList.remove('play-intro'); sc.classList.toggle('active', active); if(active){ void sc.offsetWidth; sc.classList.add('play-intro'); } }); activateSceneVideo(activeName); schedule(); }
+  function saveData(){ saveRemoteConfig(); Object.keys(defaults).forEach(function(k){ if(el(k)) data[k]=el(k).value; }); try{localStorage.setItem(storeKey, JSON.stringify(data));}catch(e){} apply(); panel.classList.remove('open'); show(currentIndex); clearTimeout(remoteScheduled); if(remoteConfig.mode==='remote'){applyRemoteCache();refreshRemote(true);}else{remoteCache=null;remoteStatus('Local settings mode — remote updates paused.');} }
+  function resetData(){ data=Object.assign({},defaults); try{localStorage.removeItem(storeKey);}catch(e){} apply(); panel.classList.remove('open'); show(0); }
+  function formatTime(d){ var h=d.getHours(), m=d.getMinutes(), am=h>=12?'PM':'AM'; h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+am; }
+  function tickClock(){
+    var now=new Date();
+    updateWelcomeDate(now);
+    updateWelcomeGreeting(now);
+    var formatted=formatTime(now);
+    var parts=formatted.split(':');
+    // Only the colon blinks; date and clock numbers remain steady.
+    el('clockTime').innerHTML=parts[0]+'<span class="clock-colon">:</span>'+parts.slice(1).join(':');
+  }
+  setInterval(tickClock,1000); tickClock();
+  function weatherIcon(code){
+    if([71,73,75,77,85,86].includes(code)) return '<svg viewBox="0 0 64 64" class="awx awx-snow" aria-hidden="true"><g class="cloud-group"><path class="cloud-fill" d="M18 41c-5.6 0-10-4-10-9.1 0-4.5 3.4-8.3 8.1-9 1.9-6.7 7.7-11.3 14.9-11.3 8.7 0 15.7 6.1 16.8 14.2 5 .6 8.9 4.6 8.9 9.4 0 5.3-4.7 9.8-10.8 9.8H18z"/><path class="cloud-stroke" d="M18 41c-5.6 0-10-4-10-9.1 0-4.5 3.4-8.3 8.1-9 1.9-6.7 7.7-11.3 14.9-11.3 8.7 0 15.7 6.1 16.8 14.2 5 .6 8.9 4.6 8.9 9.4 0 5.3-4.7 9.8-10.8 9.8H18z"/></g><circle class="flake f1" cx="22" cy="50" r="2.5"/><circle class="flake f2" cx="32" cy="53" r="2.5"/><circle class="flake f3" cx="42" cy="50" r="2.5"/></svg>';
+    if([95,96,99].includes(code)) return '<svg viewBox="0 0 64 64" class="awx awx-storm" aria-hidden="true"><g class="cloud-group"><path class="cloud-fill" d="M17 39c-5.2 0-9.2-3.7-9.2-8.5 0-4.2 3.1-7.7 7.5-8.4 1.8-6.2 7.2-10.5 13.9-10.5 8.2 0 14.9 5.7 16 13.4 4.7.5 8.4 4.2 8.4 8.9 0 5-4.5 9.1-10.1 9.1H17z"/><path class="cloud-stroke" d="M17 39c-5.2 0-9.2-3.7-9.2-8.5 0-4.2 3.1-7.7 7.5-8.4 1.8-6.2 7.2-10.5 13.9-10.5 8.2 0 14.9 5.7 16 13.4 4.7.5 8.4 4.2 8.4 8.9 0 5-4.5 9.1-10.1 9.1H17z"/></g><line class="drop d1" x1="24" y1="42" x2="21" y2="51"/><line class="drop d2" x1="41" y1="42" x2="38" y2="51"/><path class="bolt" d="M31 41h7l-4 8h5l-12 13 4-10h-5z"/></svg>';
+    if([61,63,65,80,81,82].includes(code)) return '<svg viewBox="0 0 64 64" class="awx awx-rain" aria-hidden="true"><g class="cloud-group"><path class="cloud-fill" d="M18 39c-5.6 0-10-4-10-9.1 0-4.5 3.4-8.3 8.1-9 1.9-6.7 7.7-11.3 14.9-11.3 8.7 0 15.7 6.1 16.8 14.2 5 .6 8.9 4.6 8.9 9.4 0 5.3-4.7 9.8-10.8 9.8H18z"/><path class="cloud-stroke" d="M18 39c-5.6 0-10-4-10-9.1 0-4.5 3.4-8.3 8.1-9 1.9-6.7 7.7-11.3 14.9-11.3 8.7 0 15.7 6.1 16.8 14.2 5 .6 8.9 4.6 8.9 9.4 0 5.3-4.7 9.8-10.8 9.8H18z"/></g><line class="drop d1" x1="22" y1="44" x2="19" y2="53"/><line class="drop d2" x1="32" y1="46" x2="29" y2="55"/><line class="drop d3" x1="42" y1="44" x2="39" y2="53"/></svg>';
+    if([51,53,55,56,57].includes(code)) return '<svg viewBox="0 0 64 64" class="awx awx-drizzle" aria-hidden="true"><g class="cloud-group"><path class="cloud-fill" d="M18 39c-5.6 0-10-4-10-9.1 0-4.5 3.4-8.3 8.1-9 1.9-6.7 7.7-11.3 14.9-11.3 8.7 0 15.7 6.1 16.8 14.2 5 .6 8.9 4.6 8.9 9.4 0 5.3-4.7 9.8-10.8 9.8H18z"/><path class="cloud-stroke" d="M18 39c-5.6 0-10-4-10-9.1 0-4.5 3.4-8.3 8.1-9 1.9-6.7 7.7-11.3 14.9-11.3 8.7 0 15.7 6.1 16.8 14.2 5 .6 8.9 4.6 8.9 9.4 0 5.3-4.7 9.8-10.8 9.8H18z"/></g><line class="drop d1" x1="26" y1="45" x2="24" y2="52"/><line class="drop d2" x1="39" y1="45" x2="37" y2="52"/></svg>';
+    if([45,48].includes(code)) return '<svg viewBox="0 0 64 64" class="awx awx-fog" aria-hidden="true"><line class="mist mist1" x1="14" y1="22" x2="50" y2="22"/><line class="mist mist2" x1="8" y1="32" x2="56" y2="32"/><line class="mist mist3" x1="14" y1="42" x2="50" y2="42"/></svg>';
+    if([1,2].includes(code)) return '<svg viewBox="0 0 64 64" class="awx awx-partly" aria-hidden="true"><g class="sun-rays"><line class="sun-ray" x1="21" y1="7" x2="21" y2="1"/><line class="sun-ray" x1="21" y1="43" x2="21" y2="37"/><line class="sun-ray" x1="3" y1="25" x2="9" y2="25"/><line class="sun-ray" x1="33" y1="25" x2="39" y2="25"/><line class="sun-ray" x1="9" y1="13" x2="13" y2="17"/><line class="sun-ray" x1="29" y1="33" x2="33" y2="37"/><line class="sun-ray" x1="9" y1="37" x2="13" y2="33"/><line class="sun-ray" x1="29" y1="17" x2="33" y2="13"/></g><circle class="sun-core" cx="21" cy="25" r="9"/><g class="cloud-group"><path class="cloud-fill" d="M24 46c-4.8 0-8.7-3.4-8.7-7.7 0-3.8 2.9-7 6.8-7.6 1.6-5.6 6.5-9.5 12.6-9.5 7.4 0 13.4 5.2 14.3 12.1 4.4.5 7.9 3.8 7.9 8.1 0 4.7-4.1 8.6-9.5 8.6H24z"/><path class="cloud-stroke" d="M24 46c-4.8 0-8.7-3.4-8.7-7.7 0-3.8 2.9-7 6.8-7.6 1.6-5.6 6.5-9.5 12.6-9.5 7.4 0 13.4 5.2 14.3 12.1 4.4.5 7.9 3.8 7.9 8.1 0 4.7-4.1 8.6-9.5 8.6H24z"/></g></svg>';
+    if(code===3) return '<svg viewBox="0 0 64 64" class="awx awx-cloud" aria-hidden="true"><g class="cloud-group"><path class="cloud-fill" d="M18 41c-5.6 0-10-4-10-9.1 0-4.5 3.4-8.3 8.1-9 1.9-6.7 7.7-11.3 14.9-11.3 8.7 0 15.7 6.1 16.8 14.2 5 .6 8.9 4.6 8.9 9.4 0 5.3-4.7 9.8-10.8 9.8H18z"/><path class="cloud-stroke" d="M18 41c-5.6 0-10-4-10-9.1 0-4.5 3.4-8.3 8.1-9 1.9-6.7 7.7-11.3 14.9-11.3 8.7 0 15.7 6.1 16.8 14.2 5 .6 8.9 4.6 8.9 9.4 0 5.3-4.7 9.8-10.8 9.8H18z"/></g></svg>';
+    return '<svg viewBox="0 0 64 64" class="awx awx-sun" aria-hidden="true"><g class="sun-rays"><line class="sun-ray" x1="32" y1="8" x2="32" y2="1"/><line class="sun-ray" x1="32" y1="63" x2="32" y2="56"/><line class="sun-ray" x1="8" y1="32" x2="1" y2="32"/><line class="sun-ray" x1="63" y1="32" x2="56" y2="32"/><line class="sun-ray" x1="14" y1="14" x2="9" y2="9"/><line class="sun-ray" x1="50" y1="50" x2="55" y2="55"/><line class="sun-ray" x1="14" y1="50" x2="9" y2="55"/><line class="sun-ray" x1="50" y1="14" x2="55" y2="9"/></g><circle class="sun-core" cx="32" cy="32" r="12"/></svg>';
+  }
+  function renderForecast(items){ var row=el('forecastRow'); row.innerHTML=''; items.forEach(function(item){ var cell=document.createElement('div'); cell.className='slot'; cell.innerHTML='<div class="wx-time">'+item.time+'</div><div class="wx-main"><div class="wx-icon">'+item.icon+'</div><div class="wx-temp">'+item.temp+'°</div></div><div class="wx-pop">Precip '+item.pop+'%</div>'; row.appendChild(cell); }); }
+  // v4.67: Open-Meteo's hourly timestamps are Belle Vernon local wall-clock values
+  // (YYYY-MM-DDTHH:mm), without an offset. Compare them with the current time in
+  // America/New_York and create AM/PM labels explicitly. Never parse these strings
+  // with new Date(...), which depends on the browser/device timezone and locale.
+  function belleVernonTimeKey(date){
+    var parts=new Intl.DateTimeFormat('en-US',{
+      timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+    }).formatToParts(date);
+    var fields={};parts.forEach(function(p){fields[p.type]=p.value;});
+    return fields.year+'-'+fields.month+'-'+fields.day+'T'+fields.hour+':'+fields.minute;
+  }
+  function weatherHourLabel(isoLocal){
+    var m=/T(\d{2}):(\d{2})/.exec(String(isoLocal));
+    if(!m)return '--';
+    var h=Number(m[1]);
+    return String(h%12||12)+(h<12?' AM':' PM');
+  }
+  async function loadWeather(){ try{ var url='https://api.open-meteo.com/v1/forecast?latitude=40.1259&longitude=-79.8665&hourly=temperature_2m,precipitation_probability,weather_code&temperature_unit=fahrenheit&forecast_days=3&timezone=America%2FNew_York'; var res=await fetch(url,{cache:'no-store'}); if(!res.ok) throw new Error('weather failed'); var json=await res.json(); var times=json.hourly.time||[], temps=json.hourly.temperature_2m||[], pops=json.hourly.precipitation_probability||[], codes=json.hourly.weather_code||[]; var nowKey=belleVernonTimeKey(new Date()); var slots=[]; for(var i=0;i<times.length && slots.length<4;i++){ var localHour=String(times[i]); if(localHour>=nowKey){ slots.push({ time:weatherHourLabel(localHour), temp:Math.round(temps[i]), pop:Math.round(pops[i]||0), icon:weatherIcon(Number(codes[i]||0)) }); } } if(!slots.length) throw new Error('no data'); renderForecast(slots); el('weatherUpdated').textContent='Updated '+formatTime(new Date()); el('weatherStatus').textContent='Weather loaded.'; }catch(e){ renderForecast([{time:'--',temp:'--',pop:'--',icon:weatherIcon(3)},{time:'--',temp:'--',pop:'--',icon:weatherIcon(3)},{time:'--',temp:'--',pop:'--',icon:weatherIcon(3)},{time:'--',temp:'--',pop:'--',icon:weatherIcon(3)}]); el('weatherUpdated').textContent='Weather unavailable'; el('weatherStatus').textContent='Unable to load forecast.'; } }
+  loadWeather(); setInterval(loadWeather, 10*60*1000);
+  // --kiosk does not expose the Fullscreen API, so inactivity controls cursor
+  // visibility independently of document.fullscreenElement.
+  var cursorIdleTimer=null;
+  function showCursor(){
+    document.body.classList.remove('cursor-idle');
+    clearTimeout(cursorIdleTimer);
+    if(!panel.classList.contains('open') && kioskControls.hidden){
+      cursorIdleTimer=setTimeout(function(){
+        if(!panel.classList.contains('open') && kioskControls.hidden) document.body.classList.add('cursor-idle');
+      },3000);
+    }
+  }
+  document.addEventListener('pointermove',showCursor,{passive:true});
+  document.addEventListener('pointerdown',showCursor,{passive:true});
+  document.addEventListener('keydown',showCursor);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)showCursor();});
+  var versionToggle=el('versionToggle'), kioskControls=el('kioskControls');
+  function setControlsOpen(open){
+    kioskControls.hidden=!open;
+    versionToggle.setAttribute('aria-expanded',String(open));
+    showCursor();
+  }
+  versionToggle.addEventListener('click',function(e){e.stopPropagation();setControlsOpen(kioskControls.hidden);});
+  kioskControls.addEventListener('click',function(e){
+    if(e.target.closest('button')) setControlsOpen(false);
+    e.stopPropagation();
+  });
+  document.addEventListener('pointerdown',function(e){
+    if(!kioskControls.hidden && !kioskControls.contains(e.target) && !versionToggle.contains(e.target)) setControlsOpen(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && !kioskControls.hidden){setControlsOpen(false);versionToggle.focus();}
+  });
+  el('prev').addEventListener('click', function(){show(currentIndex-1)}); el('next').addEventListener('click', function(){show(currentIndex+1)}); el('settings').addEventListener('click', function(){panel.classList.add('open'); clearTimeout(timer);}); el('close').addEventListener('click', function(){panel.classList.remove('open'); schedule();}); el('save').addEventListener('click', saveData); el('reset').addEventListener('click', resetData); el('fullscreen').addEventListener('click', function(){var st=el('stage'); if(document.fullscreenElement){document.exitFullscreen();} else if(st.requestFullscreen){st.requestFullscreen().catch(function(){});} });
+  document.addEventListener('keydown', function(e){ if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return; if(e.key==='ArrowRight') show(currentIndex+1); else if(e.key==='ArrowLeft') show(currentIndex-1); else if(e.key.toLowerCase()==='s'){panel.classList.toggle('open'); if(!panel.classList.contains('open')) schedule(); else clearTimeout(timer);} else if(e.key.toLowerCase()==='f'){el('fullscreen').click();} else if(e.code==='Space'){ e.preventDefault(); paused=!paused; if(!paused) schedule(); else clearTimeout(timer); } });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden){clearTimeout(timer); stopAllVideos(); goldVideo.pause();} else {if(pendingSiteVersion && reloadNewSite())return; checkForSiteUpdate();show(currentIndex);} });
+  if(el('sheetEndpoint'))el('sheetEndpoint').value=remoteConfig.endpoint;
+  if(el('contentMode'))el('contentMode').value=remoteConfig.mode;
+  applyRemoteCache();
+  apply(); fitWelcomeText(); show(0); showCursor();
+  if(remoteConfig.endpoint&&remoteConfig.mode==='remote')refreshRemote();
+  else remoteStatus(remoteConfig.mode==='local'?'Local settings mode — remote updates paused.':'Unable to connect — using saved/default values.');
+  el('sheetSync').addEventListener('click',function(){saveRemoteConfig();clearTimeout(remoteScheduled);refreshRemote(true);});
+})();
+</script>
+</body>
+</html>
