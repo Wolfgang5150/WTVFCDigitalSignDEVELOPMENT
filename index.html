@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WTVFC Digital Signage v4.80</title>
-<meta name="wtvfc-build-version" content="4.80">
+<title>WTVFC Digital Signage v4.81</title>
+<meta name="wtvfc-build-version" content="4.81">
 <style>
 *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#060912;color:#fff}
 body{font-family:Arial,Helvetica,sans-serif;user-select:none}
@@ -27,7 +27,7 @@ button,input,textarea{font:inherit}
 .screen-reader-status{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* v4.67 — Option 1: real Station 42 winter firehouse background and fully live Welcome scene.
    Every content element remains HTML, not part of the decorative image. */
-.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.80') center center/cover no-repeat}
+.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.81') center center/cover no-repeat}
 .welcome .scene-bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,9,30,.46) 0%,rgba(4,13,35,.13) 15%,rgba(3,13,40,.06) 28%,rgba(1,8,30,.45) 40%,rgba(1,8,30,.22) 58%,rgba(3,10,29,.48) 100%)}
 .welcome .welcome-border{position:absolute;inset:8px;border:5px solid #e5b958;box-shadow:inset 0 0 0 2px #77200b,inset 0 0 24px #080b22,0 0 12px #000b;z-index:2;pointer-events:none}
 .welcome .welcome-company{position:absolute;left:0;top:17px;width:1920px;z-index:4;text-align:center;text-shadow:0 3px 1px #341008,0 7px 12px #000e}
@@ -155,7 +155,7 @@ button,input,textarea{font:inherit}
 .kitchen.two-offer-one-image .offer.secondary .food-spot{visibility:hidden}
 .kitchen.two-offer-one-image .offer.primary{top:320px;height:270px}
 .kitchen.two-offer-one-image .offer.secondary{top:625px;height:225px}
-.kitchen.two-offer-one-image .offer-divider{top:608px;left:580px}
+.kitchen.two-offer-one-image .offer-divider{top:660px;left:580px;right:490px}
 .kitchen.two-offer-one-image .offer.secondary .dish-title{font-size:78px}
 .kitchen.two-offer-one-image .offer.secondary .dish-line{font-size:43px}
 
@@ -382,7 +382,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 </head>
 <body>
 <div class="viewport"><div id="frame" class="frame"><div id="stage" class="stage">
-<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.80" type="video/mp4"></video>
+<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.81" type="video/mp4"></video>
 <section class="scene welcome active" data-scene="welcome">
   <div class="scene-bg"></div><div class="welcome-border" aria-hidden="true"></div><div class="content">
     <div class="welcome-company" aria-label="Washington Township Volunteer Fire Company"><span class="company-main">WASHINGTON TOWNSHIP</span><span class="company-sub">VOLUNTEER FIRE COMPANY</span></div>
@@ -431,13 +431,13 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   </div>
 </section>
 <section class="scene kitchen two-offer-one-image" data-scene="kitchen">
-  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.80" type="video/mp4"></video></div>
+  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.81" type="video/mp4"></video></div>
   <div class="content serif">
     <div class="frame-box" aria-hidden="true"></div>
     <div class="headline-wrap"><h1 class="headline" id="kitchenTitle">This Week's Kitchen Special</h1><div class="headline-line"></div></div>
     <div class="menu-layout">
       <div class="offer primary">
-        <div class="food-spot" aria-hidden="true"><img src="chef_salad_with_fountain_drink.png?site=v4.80" alt=""></div>
+        <div class="food-spot" aria-hidden="true"><img src="chef_salad_with_fountain_drink.png?site=v4.81" alt=""></div>
         <div class="dish-wrap">
           <h2 class="dish-title" id="kitchenSpecial1Title">Chef Salad</h2>
           <p class="dish-line" id="kitchenSpecial1Line1">with a fountain drink</p>
@@ -462,22 +462,22 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 </section>
 
 <section class="scene poster-screen" data-scene="poster1">
-  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.80" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
+  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.81" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster9">
-  <div class="scene-bg"><img src="february-2027-jackpot-screen.webp?site=v4.80" alt="Additional $5,000 bingo jackpot on Monday, February 15, 2027; collect free game vouchers starting December 14, 2026"></div>
+  <div class="scene-bg"><img src="february-2027-jackpot-screen.webp?site=v4.81" alt="Additional $5,000 bingo jackpot on Monday, February 15, 2027; collect free game vouchers starting December 14, 2026"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster6">
-  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.80" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
+  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.81" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster3">
-  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.80" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
+  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.81" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
 </section>
 <section class="scene poster-screen" data-scene="poster4">
-  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.80" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
+  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.81" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
 </section>
 </div></div></div>
-<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.80">v4.80</button>
+<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.81">v4.81</button>
 <div class="controls" id="kioskControls" hidden>
   <button id="prev" type="button">◀ Previous</button>
   <button id="next" type="button">▶ Next</button>
@@ -485,7 +485,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   <button id="settings" type="button">⚙ Settings</button>
 </div>
 <aside id="panel" class="panel">
-  <h2>WTVFC Digital Signage · v4.80</h2>
+  <h2>WTVFC Digital Signage · v4.81</h2>
   <p>Kitchen Special with one featured food image and two separately priced options, both editable through Google Sheets.</p>
   <h3>Google Sheets — Remote Updates</h3>
   <p>The public, read-only Google Sheets endpoint is preconfigured for every device. Existing manually saved settings still work. The spreadsheet remains editable only by authorized editors.</p>
@@ -912,7 +912,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   /* v4.72: Check the published GitHub Pages index.html independently of
      Google Sheets. If a newer version exists, reload on the next slide change;
      a timeout handles players whose slide rotation has stopped. */
-  var runningSiteVersion='4.80';
+  var runningSiteVersion='4.81';
   var pendingSiteVersion='';
   var checkingSiteVersion=false;
   var pendingVersionTimer=null;
