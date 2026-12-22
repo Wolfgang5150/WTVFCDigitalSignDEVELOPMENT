@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WTVFC Digital Signage v4.82</title>
-<meta name="wtvfc-build-version" content="4.82">
+<title>WTVFC Digital Signage v4.83</title>
+<meta name="wtvfc-build-version" content="4.83">
 <style>
 *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#060912;color:#fff}
 body{font-family:Arial,Helvetica,sans-serif;user-select:none}
@@ -14,6 +14,11 @@ button,input,textarea{font:inherit}
 .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:top left;background:#0a0f1f;overflow:hidden}
 .scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
 .scene.active{opacity:1;pointer-events:auto}
+/* v4.83: Subtle fade through solid black, without revealing overlapping slides. */
+.scene-fade-curtain{position:absolute;inset:0;z-index:200;opacity:0;background:#000;pointer-events:none;transition:opacity .42s ease-in-out;will-change:opacity}
+.scene-fade-curtain.is-black{opacity:1}
+@media (prefers-reduced-motion:reduce){.scene-fade-curtain{transition-duration:.01s}}
+
 .scene-bg,.scene-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .blue-bg{background:radial-gradient(circle at 30% 20%, #2c69c8 0, #17428d 25%, #0a1f52 58%, #071532 100%)}
 .content{position:absolute;inset:0;z-index:3}
@@ -27,7 +32,7 @@ button,input,textarea{font:inherit}
 .screen-reader-status{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* v4.67 — Option 1: real Station 42 winter firehouse background and fully live Welcome scene.
    Every content element remains HTML, not part of the decorative image. */
-.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.82') center center/cover no-repeat}
+.welcome .scene-bg{background:url('welcome-winter-firehouse.png?site=v4.83') center center/cover no-repeat}
 .welcome .scene-bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,9,30,.46) 0%,rgba(4,13,35,.13) 15%,rgba(3,13,40,.06) 28%,rgba(1,8,30,.45) 40%,rgba(1,8,30,.22) 58%,rgba(3,10,29,.48) 100%)}
 .welcome .welcome-border{position:absolute;inset:8px;border:5px solid #e5b958;box-shadow:inset 0 0 0 2px #77200b,inset 0 0 24px #080b22,0 0 12px #000b;z-index:2;pointer-events:none}
 .welcome .welcome-company{position:absolute;left:0;top:17px;width:1920px;z-index:4;text-align:center;text-shadow:0 3px 1px #341008,0 7px 12px #000e}
@@ -382,7 +387,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 </head>
 <body>
 <div class="viewport"><div id="frame" class="frame"><div id="stage" class="stage">
-<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.82" type="video/mp4"></video>
+<video id="goldSequenceVideo" class="gold-sequence-video" muted playsinline preload="auto" loop><source src="gold-background.mp4?site=v4.83" type="video/mp4"></video>
 <section class="scene welcome active" data-scene="welcome">
   <div class="scene-bg"></div><div class="welcome-border" aria-hidden="true"></div><div class="content">
     <div class="welcome-company" aria-label="Washington Township Volunteer Fire Company"><span class="company-main">WASHINGTON TOWNSHIP</span><span class="company-sub">VOLUNTEER FIRE COMPANY</span></div>
@@ -431,13 +436,13 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   </div>
 </section>
 <section class="scene kitchen two-offer-one-image" data-scene="kitchen">
-  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.82" type="video/mp4"></video></div>
+  <div class="scene-bg blue-bg"><video id="kitchenVideo" muted playsinline preload="metadata"><source src="kitchen-background.mp4?site=v4.83" type="video/mp4"></video></div>
   <div class="content serif">
     <div class="frame-box" aria-hidden="true"></div>
     <div class="headline-wrap"><h1 class="headline" id="kitchenTitle">This Week's Kitchen Special</h1><div class="headline-line"></div></div>
     <div class="menu-layout">
       <div class="offer primary">
-        <div class="food-spot" aria-hidden="true"><img src="chef_salad_with_fountain_drink.png?site=v4.82" alt=""></div>
+        <div class="food-spot" aria-hidden="true"><img src="chef_salad_with_fountain_drink.png?site=v4.83" alt=""></div>
         <div class="dish-wrap">
           <h2 class="dish-title" id="kitchenSpecial1Title">Chef Salad</h2>
           <p class="dish-line" id="kitchenSpecial1Line1">with a fountain drink</p>
@@ -462,25 +467,25 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
 </section>
 
 <section class="scene poster-screen" data-scene="poster1">
-  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.82" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
+  <div class="scene-bg"><img src="gift-certificates-screen.png?site=v4.83" alt="Washington Township Volunteer Fire Company Gift Certificates Now Available promotional screen"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster9">
-  <div class="scene-bg"><img src="february-2027-jackpot-screen.webp?site=v4.82" alt="Additional $5,000 bingo jackpot on Monday, February 15, 2027; collect free game vouchers starting December 14, 2026"></div>
+  <div class="scene-bg"><img src="february-2027-jackpot-screen.webp?site=v4.83" alt="Additional $5,000 bingo jackpot on Monday, February 15, 2027; collect free game vouchers starting December 14, 2026"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster6">
-  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.82" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
+  <div class="scene-bg"><img src="lions-club-screen.webp?site=v4.83" alt="Fayette City – Washington Township Lions Club, supporting local families, honoring veterans, recognizing youth, and strengthening the community"></div>
 </section>
 <section class="scene poster-screen" data-scene="poster10">
-  <div class="scene-bg"><img src="fat-angelos-pizzeria-screen.webp?site=v4.82" alt="Fat Angelo's Pizzeria in Fayette City, Pennsylvania. Dine-in, takeout, and delivery advertisement."></div>
+  <div class="scene-bg"><img src="fat-angelos-pizzeria-screen.webp?site=v4.83" alt="Fat Angelo's Pizzeria in Fayette City, Pennsylvania. Dine-in, takeout, and delivery advertisement."></div>
 </section>
 <section class="scene poster-screen" data-scene="poster3">
-  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.82" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
+  <div class="scene-bg"><img src="facebook-follow-qr-screen.png?site=v4.83" alt="Follow Washington Township Volunteer Fire Company on Facebook. QR code linking to its Facebook page."></div>
 </section>
 <section class="scene poster-screen" data-scene="poster4">
-  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.82" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
+  <div class="scene-bg"><img src="wifi-guest-screen.png?site=v4.83" alt="Free guest Wi-Fi information for Washington Township Volunteer Fire Company, including QR code, network name, and password."></div>
 </section>
 </div></div></div>
-<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.82">v4.82</button>
+<button type="button" class="version-trigger" id="versionToggle" aria-expanded="false" aria-controls="kioskControls" aria-label="Open signage controls, version 4.83">v4.83</button>
 <div class="controls" id="kioskControls" hidden>
   <button id="prev" type="button">◀ Previous</button>
   <button id="next" type="button">▶ Next</button>
@@ -488,7 +493,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   <button id="settings" type="button">⚙ Settings</button>
 </div>
 <aside id="panel" class="panel">
-  <h2>WTVFC Digital Signage · v4.82</h2>
+  <h2>WTVFC Digital Signage · v4.83</h2>
   <p>Kitchen Special with one featured food image and two separately priced options, both editable through Google Sheets.</p>
   <h3>Google Sheets — Remote Updates</h3>
   <p>The public, read-only Google Sheets endpoint is preconfigured for every device. Existing manually saved settings still work. The spreadsheet remains editable only by authorized editors.</p>
@@ -927,7 +932,7 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   /* v4.72: Check the published GitHub Pages index.html independently of
      Google Sheets. If a newer version exists, reload on the next slide change;
      a timeout handles players whose slide rotation has stopped. */
-  var runningSiteVersion='4.82';
+  var runningSiteVersion='4.83';
   var pendingSiteVersion='';
   var checkingSiteVersion=false;
   var pendingVersionTimer=null;
@@ -1013,9 +1018,74 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
     function go(){try{v.currentTime=0;}catch(e){} var vd=(v.duration&&isFinite(v.duration))?v.duration:dur; v.playbackRate=vd/dur; v.loop=false;var p=v.play();if(p&&p.catch)p.catch(function(){});}
     if(v.readyState>=1&&v.duration)go(); else {v.addEventListener('loadedmetadata',go,{once:true});v.load();}
   }
-  function show(n){ if(pendingSiteVersion && reloadNewSite())return; var len=sceneOrder.length; var normalized=((n%len)+len)%len; var step=1; if(currentIndex===0 && normalized===len-1) step=-1; else if(currentIndex===len-1 && normalized===0) step=1; else if(n<currentIndex) step=-1; currentIndex=findEnabledIndex(normalized, step); var activeName=sceneOrder[currentIndex]; scenes.forEach(function(sc){ var active=sc.getAttribute('data-scene')===activeName; sc.classList.remove('play-intro'); sc.classList.toggle('active', active); if(active){ void sc.offsetWidth; sc.classList.add('play-intro'); } }); activateSceneVideo(activeName); schedule(); }
-  function saveData(){ saveRemoteConfig(); Object.keys(defaults).forEach(function(k){ if(el(k)) data[k]=el(k).value; }); try{localStorage.setItem(storeKey, JSON.stringify(data));}catch(e){} apply(); panel.classList.remove('open'); show(currentIndex); clearTimeout(remoteScheduled); if(remoteConfig.mode==='remote'){applyRemoteCache();refreshRemote(true);}else{remoteCache=null;remoteStatus('Local settings mode — remote updates paused.');} }
-  function resetData(){ data=Object.assign({},defaults); try{localStorage.removeItem(storeKey);}catch(e){} apply(); panel.classList.remove('open'); show(0); }
+  // v4.83: Fade fully to black before changing content, then fade up.
+  // The overlay is a single opaque composited layer; no video/scene overlap.
+  // Chrome/Chromium-compatible: only CSS opacity, requestAnimationFrame and timers.
+  var fadeCurtain=document.createElement('div');
+  fadeCurtain.className='scene-fade-curtain';
+  fadeCurtain.setAttribute('aria-hidden','true');
+  el('stage').appendChild(fadeCurtain);
+  var fadeTimeout=null,fadeInTimeout=null,fadePhase='idle',fadeTarget=null;
+  var fadeMs=460;
+  function selectScene(n){
+    var len=sceneOrder.length,normalized=((n%len)+len)%len,step=1;
+    if(currentIndex===0 && normalized===len-1)step=-1;
+    else if(currentIndex===len-1 && normalized===0)step=1;
+    else if(n<currentIndex)step=-1;
+    return findEnabledIndex(normalized,step);
+  }
+  function renderScene(idx){
+    currentIndex=idx;
+    var activeName=sceneOrder[currentIndex];
+    scenes.forEach(function(sc){
+      var active=sc.getAttribute('data-scene')===activeName;
+      sc.classList.remove('play-intro');
+      sc.classList.toggle('active',active);
+      if(active){void sc.offsetWidth;sc.classList.add('play-intro');}
+    });
+    activateSceneVideo(activeName);
+  }
+  function cancelFade(){
+    clearTimeout(fadeTimeout);clearTimeout(fadeInTimeout);
+    fadeTimeout=null;fadeInTimeout=null;fadeTarget=null;fadePhase='idle';
+    fadeCurtain.style.transition='none';
+    fadeCurtain.classList.remove('is-black');
+    void fadeCurtain.offsetWidth;
+    fadeCurtain.style.transition='';
+  }
+  function show(n,immediate){
+    if(pendingSiteVersion && reloadNewSite())return;
+    var next=selectScene(n);
+    // Page boot, visibility changes, and in-place settings refreshes are instantaneous.
+    if(immediate || document.hidden || next===currentIndex && fadePhase==='idle'){
+      cancelFade();renderScene(next);schedule();return;
+    }
+    if(fadePhase!=='idle'){
+      // Keep rapid manual navigation predictable; update the target while fading.
+      fadeTarget=next;return;
+    }
+    clearTimeout(timer);
+    fadeTarget=next;
+    fadePhase='out';
+    fadeCurtain.classList.add('is-black');
+    fadeTimeout=setTimeout(function(){
+      if(fadePhase!=='out')return;
+      var target=fadeTarget;
+      renderScene(target); // This happens only behind an opaque black overlay.
+      fadePhase='in';
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          fadeCurtain.classList.remove('is-black');
+          fadeInTimeout=setTimeout(function(){
+            fadePhase='idle';fadeTarget=null;fadeTimeout=null;fadeInTimeout=null;
+            schedule();
+          },fadeMs);
+        });
+      });
+    },fadeMs);
+  }
+  function saveData(){ saveRemoteConfig(); Object.keys(defaults).forEach(function(k){ if(el(k)) data[k]=el(k).value; }); try{localStorage.setItem(storeKey, JSON.stringify(data));}catch(e){} apply(); panel.classList.remove('open'); show(currentIndex,true); clearTimeout(remoteScheduled); if(remoteConfig.mode==='remote'){applyRemoteCache();refreshRemote(true);}else{remoteCache=null;remoteStatus('Local settings mode — remote updates paused.');} }
+  function resetData(){ data=Object.assign({},defaults); try{localStorage.removeItem(storeKey);}catch(e){} apply(); panel.classList.remove('open'); show(0,true); }
   function formatTime(d){ var h=d.getHours(), m=d.getMinutes(), am=h>=12?'PM':'AM'; h=h%12||12; return h+':'+String(m).padStart(2,'0')+' '+am; }
   function tickClock(){
     var now=new Date();
@@ -1093,11 +1163,11 @@ body.cursor-idle, body.cursor-idle * { cursor:none !important; }
   });
   el('prev').addEventListener('click', function(){show(currentIndex-1)}); el('next').addEventListener('click', function(){show(currentIndex+1)}); el('settings').addEventListener('click', function(){panel.classList.add('open'); clearTimeout(timer);}); el('close').addEventListener('click', function(){panel.classList.remove('open'); schedule();}); el('save').addEventListener('click', saveData); el('reset').addEventListener('click', resetData); el('fullscreen').addEventListener('click', function(){var st=el('stage'); if(document.fullscreenElement){document.exitFullscreen();} else if(st.requestFullscreen){st.requestFullscreen().catch(function(){});} });
   document.addEventListener('keydown', function(e){ if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return; if(e.key==='ArrowRight') show(currentIndex+1); else if(e.key==='ArrowLeft') show(currentIndex-1); else if(e.key.toLowerCase()==='s'){panel.classList.toggle('open'); if(!panel.classList.contains('open')) schedule(); else clearTimeout(timer);} else if(e.key.toLowerCase()==='f'){el('fullscreen').click();} else if(e.code==='Space'){ e.preventDefault(); paused=!paused; if(!paused) schedule(); else clearTimeout(timer); } });
-  document.addEventListener('visibilitychange', function(){ if(document.hidden){clearTimeout(timer); stopAllVideos(); goldVideo.pause();} else {if(pendingSiteVersion && reloadNewSite())return; checkForSiteUpdate();show(currentIndex);} });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden){clearTimeout(timer); stopAllVideos(); goldVideo.pause();} else {if(pendingSiteVersion && reloadNewSite())return; checkForSiteUpdate();show(currentIndex,true);} });
   if(el('sheetEndpoint'))el('sheetEndpoint').value=remoteConfig.endpoint;
   if(el('contentMode'))el('contentMode').value=remoteConfig.mode;
   applyRemoteCache();
-  apply(); fitWelcomeText(); show(0); showCursor();
+  apply(); fitWelcomeText(); show(0,true); showCursor();
   if(remoteConfig.endpoint&&remoteConfig.mode==='remote')refreshRemote();
   else remoteStatus(remoteConfig.mode==='local'?'Local settings mode — remote updates paused.':'Unable to connect — using saved/default values.');
   el('sheetSync').addEventListener('click',function(){saveRemoteConfig();clearTimeout(remoteScheduled);refreshRemote(true);});
